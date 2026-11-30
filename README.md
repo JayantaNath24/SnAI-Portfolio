@@ -3,7 +3,8 @@
 > **End-of-First-Semester B.Tech CSE (AI & ML) Portfolio**  
 > **Institution:** Newton School of Technology (NST), Pune  
 > **Domain Focus:** Automotive Software, Machine Mechanics, Telemetry & Algorithmic Foundations  
-> **GitHub:** [github.com/JayantaNath24](https://github.com/JayantaNath24)  
+> **GitHub Repository:** [github.com/JayantaNath24/SnAI-Portfolio](https://github.com/JayantaNath24/SnAI-Portfolio)  
+> **Live Website:** [jayantanath24.github.io/SnAI-Portfolio](https://jayantanath24.github.io/SnAI-Portfolio/)  
 > **Contact:** [jollynath.shillong@gmail.com](mailto:jollynath.shillong@gmail.com) &bull; [LinkedIn](https://www.linkedin.com/in/jayanta-nath-5b521042b/) &bull; [Instagram @jayanta_creates](https://www.instagram.com/jayanta_creates/)
 
 ---
