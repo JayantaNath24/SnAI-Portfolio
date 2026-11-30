@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal engineering portfolio of Jayanta Nath — First-Year B.Tech CSE (AI & ML) student at Newton School of Technology, Pune. Focus on automotive software, machine mechanics, and computing fundamentals.">
+  <meta name="author" content="Jayanta Nath">
+  <meta name="theme-color" content="#0d0f12">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Jayanta Nath | Engineering Portfolio">
+  <meta property="og:description" content="First-Year CSE (AI & ML) student at Newton School of Technology, Pune. Passionate about automotive software, telemetry, algorithms, and vehicle technology.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/JayantaNath24">
+
+  <title>Jayanta Nath | Automotive Software & CSE (AI & ML) Portfolio</title>
+
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="telemetry-theme">
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main engineering content</a>
+
+  <!-- Top Telemetry Status Ticker -->
+  <aside class="status-ribbon" aria-label="System status telemetry">
+    <div class="ribbon-inner container">
+      <div class="status-node">
+        <span class="pulsing-led" aria-hidden="true"></span>
+        <span class="status-label">STATUS:</span>
+        <span class="status-val">FIRST-YEAR B.TECH (CSE AI &amp; ML) // SEMESTER 01 PORTFOLIO</span>
+      </div>
+      <div class="telemetry-readout">
+        <span class="tele-item"><span class="lbl">CAMPUS:</span> NST PUNE</span>
+        <span class="tele-separator" aria-hidden="true">//</span>
+        <span class="tele-item"><span class="lbl">FOCUS:</span> VEHICLE SOFTWARE &amp; PERFORMANCE</span>
+        <span class="tele-separator" aria-hidden="true">//</span>
+        <span class="tele-item"><span class="lbl">SYS:</span> PYTHON / MACOS / GIT</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Primary Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="nav-container container">
+      <a href="#hero" class="brand-monogram" aria-label="Jayanta Nath Portfolio Home">
+        <span class="brand-mark" aria-hidden="true">JN<span class="red-dot">.</span></span>
+        <div class="brand-text">
+          <span class="brand-name">JAYANTA NATH</span>
+          <span class="brand-sub">ENGINEERING // AUTOMOTIVE TECH</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#sai-contributions" class="nav-link">S&amp;AI Work</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#education-awards" class="nav-link">Education &amp; Honors</a></li>
+          <li><a href="#creative" class="nav-link">Creative &amp; Passions</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="nav-actions">
+        <button id="audit-toggle-btn" class="btn btn-secondary btn-compact" aria-label="Open Pre-Submission Checklist" aria-expanded="false" aria-controls="audit-drawer">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span class="btn-text">Audit Checklist</span>
+          <span class="badge badge-warning" id="audit-pending-count">6</span>
+        </button>
+        <button id="mobile-menu-btn" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div id="mobile-nav" class="mobile-nav-drawer" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link">About Me</a></li>
+        <li><a href="#skills" class="mobile-nav-link">Technical Skills</a></li>
+        <li><a href="#sai-contributions" class="mobile-nav-link">S&amp;AI Open-Source</a></li>
+        <li><a href="#projects" class="mobile-nav-link">Engineering Projects</a></li>
+        <li><a href="#education-awards" class="mobile-nav-link">Education &amp; Achievements</a></li>
+        <li><a href="#creative" class="mobile-nav-link">Creative &amp; Interests</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="mailto:jollynath.shillong@gmail.com" class="btn btn-primary full-width">Get in Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main id="main-content">
+    
+    <!-- Hero / Telemetry Overview Section -->
+    <section id="hero" class="hero-section" aria-label="Introduction and Overview">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="spec-tag">
+            <span class="tag-accent" aria-hidden="true"></span>
+            <span class="tag-label">SPEC // UNDERGRADUATE PORTFOLIO // SEMESTER 01</span>
+          </div>
+          
+          <h1 class="hero-title">
+            Engineering Code for <br>
+            <span class="text-highlight">Automotive Systems</span> &amp; Computing.
+          </h1>
+
+          <p class="hero-lead">
+            I am <strong class="text-white">Jayanta Nath</strong>, a first-year Computer Science and Engineering (AI &amp; ML) student at Newton School of Technology, Pune. I channel my lifelong passion for motorsport, vehicle mechanics, and high-performance machines into building rigorous software, learning algorithmic foundations, and exploring automotive software systems.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Technical Projects</span>
+              <svg class="icon arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#sai-contributions" class="btn btn-secondary">
+              <span>S&amp;AI Coursework</span>
+            </a>
+            <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" aria-label="Visit Jayanta's GitHub profile">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Telemetry Chassis Block -->
+        <div class="hero-telemetry-card" aria-label="Academic and Technical Telemetry Readout">
+          <div class="card-glass-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot amber"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">NST_ENGINEERING_PROFILE // ECU-01</span>
+          </div>
+          <div class="telemetry-body">
+            <div class="telemetry-row">
+              <span class="tele-param">CANDIDATE</span>
+              <span class="tele-val text-white">JAYANTA NATH</span>
+            </div>
+            <div class="telemetry-row">
+              <span class="tele-param">PROGRAM</span>
+              <span class="tele-val">B.Tech CSE (AI &amp; ML)</span>
+            </div>
+            <div class="telemetry-row">
+              <span class="tele-param">INSTITUTION</span>
+              <span class="tele-val">Newton School of Technology, Pune</span>
+            </div>
+            <div class="telemetry-row">
+              <span class="tele-param">SEMESTER</span>
+              <span class="tele-val"><span class="badge badge-accent">SEM 01 // COMPLETED</span></span>
+            </div>
+            <div class="telemetry-row">
+              <span class="tele-param">PRIMARY STACK</span>
+              <span class="tele-val text-mono">Python 3.x, Git, macOS CLI</span>
+            </div>
+            <div class="telemetry-row">
+              <span class="tele-param">TECHNICAL DOMAIN</span>
+              <span class="tele-val text-red">Automotive Software &amp; Dynamics</span>
+            </div>
+            <div class="telemetry-row">
+              <span class="tele-param">REPOSITORIES</span>
+              <span class="tele-val text-mono"><a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="link-inline">github.com/JayantaNath24</a></span>
+            </div>
+          </div>
+          <div class="card-glass-footer">
+            <div class="metric-meter">
+              <div class="meter-label">COURSE PROGRESSION (SEM 01)</div>
+              <div class="meter-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                <div class="meter-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: About Me -->
+    <section id="about" class="section-container" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subhead">01 // PROFILE BACKGROUND</div>
+          <h2 id="about-heading" class="section-title">About Me</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative card-panel">
+            <div class="panel-header">
+              <span class="indicator-tag">STATEMENT OF PURPOSE</span>
+              <span class="stamp-badge">VERIFIED ENROLLMENT</span>
+            </div>
+            <div class="panel-body">
+              <p class="about-paragraph">
+                I am a first-year B.Tech student in Computer Science and Engineering (Artificial Intelligence and Machine Learning) at Newton School of Technology, Pune. My long-standing fascination with motorsport, machine mechanics, and performance vehicles drives my curiosity about how modern automotive systems operate beneath the surface. I am particularly motivated by how software, telemetry, and intelligent algorithms can enhance vehicle dynamics, diagnostics, and powertrain control. While my broader career trajectory continues to evolve as I build my foundational engineering skills, my current technical focus is squarely dedicated to automotive software, embedded control concepts, and vehicle technology.
+              </p>
+              
+              <div class="about-highlights-grid">
+                <div class="highlight-item">
+                  <div class="highlight-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 6v6l4 2"></path>
+                    </svg>
+                  </div>
+                  <div class="highlight-info">
+                    <span class="highlight-title">Academic Stage</span>
+                    <span class="highlight-desc">First-Year Undergraduate, NST Pune</span>
+                  </div>
+                </div>
+
+                <div class="highlight-item">
+                  <div class="highlight-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </div>
+                  <div class="highlight-info">
+                    <span class="highlight-title">Engineering Passion</span>
+                    <span class="highlight-desc">Motorsport, Engine Mechanics &amp; Telemetry</span>
+                  </div>
+                </div>
+
+                <div class="highlight-item">
+                  <div class="highlight-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 20V10M12 20V4M6 20v-6"></path>
+                    </svg>
+                  </div>
+                  <div class="highlight-info">
+                    <span class="highlight-title">Technical Pathway</span>
+                    <span class="highlight-desc">Automotive Software &amp; Intelligent Mobility</span>
+                  </div>
+                </div>
+
+                <div class="highlight-item">
+                  <div class="highlight-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                      <line x1="8" y1="21" x2="16" y2="21"></line>
+                      <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                  </div>
+                  <div class="highlight-info">
+                    <span class="highlight-title">Core Discipline</span>
+                    <span class="highlight-desc">CSE (Artificial Intelligence &amp; Machine Learning)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-sidebar">
+            <div class="card-panel telemetry-sidebar">
+              <h3 class="sidebar-title">Engineering Ethos</h3>
+              <p class="sidebar-text">
+                Every vehicle, whether on a circuit or public highway, is an orchestration of mechanical precision and software decisions. My approach to engineering is grounded in understanding fundamentals first: data flow, computational complexity, and reliable execution.
+              </p>
+              <div class="quote-box">
+                <span class="quote-line"></span>
+                <p class="quote-text">
+                  "Exploring where lines of deterministic code meet thermodynamic limits, chassis dynamics, and powertrain control."
+                </p>
+              </div>
+              <div class="sidebar-meta">
+                <div class="meta-entry">
+                  <span class="meta-label">DISCIPLINE:</span>
+                  <span class="meta-value">Computer Science &amp; Engineering</span>
+                </div>
+                <div class="meta-entry">
+                  <span class="meta-label">AFFILIATION:</span>
+                  <span class="meta-value">Newton School of Technology</span>
+                </div>
+                <div class="meta-entry">
+                  <span class="meta-label">LOCATION:</span>
+                  <span class="meta-value">Pune, Maharashtra, India</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Confirmed Skills -->
+    <section id="skills" class="section-container bg-surface-alt" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subhead">02 // VERIFIED CAPABILITIES</div>
+          <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+          <p class="section-desc">
+            Confirmed skills practiced through coursework programs, assignments, and version-controlled repositories during Semester 1. We strictly present verified engineering competencies without inflating entry-level coursework into enterprise seniority.
+          </p>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="skills-grid">
+          
+          <!-- Skill Card 1: Python -->
+          <div class="skill-card card-panel">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" aria-hidden="true">
+                <span class="code-bracket">&lt;py&gt;</span>
+              </div>
+              <span class="badge badge-primary">Primary Language</span>
+            </div>
+            <h3 class="skill-name">Python 3</h3>
+            <p class="skill-description">
+              Core procedural programming, structured logic, function composition, conditional execution, string manipulation, and algorithmic problem-solving in Python 3.x.
+            </p>
+            <div class="skill-meta-block">
+              <span class="skill-meta-label">Practical Evidence:</span>
+              <ul class="evidence-list">
+                <li><a href="#project-python" class="link-inline">Algorithmic Program Suite</a> (Coursework)</li>
+                <li><a href="#project-tokenizer" class="link-inline">Tokenizer &amp; Groq AI Interface</a> (WIP)</li>
+              </ul>
+            </div>
+            <div class="skill-footer-tags">
+              <span class="tag-pill">Python 3.9+</span>
+              <span class="tag-pill">Functions</span>
+              <span class="tag-pill">Control Flow</span>
+              <span class="tag-pill">Modular Code</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 2: Data Structures, Loops, and Recursion -->
+          <div class="skill-card card-panel">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <span class="badge badge-accent">Core Computing</span>
+            </div>
+            <h3 class="skill-name">Data Structures, Loops &amp; Recursion</h3>
+            <p class="skill-description">
+              Rigorous practice with iterative structures (for/while loops), nested iterations, recursive call-stack mechanics, base conditions, recursion trees, lists, dictionaries, and memory references.
+            </p>
+            <div class="skill-meta-block">
+              <span class="skill-meta-label">Practical Evidence:</span>
+              <ul class="evidence-list">
+                <li><a href="#project-python" class="link-inline">Recursive Algorithms &amp; Array Handlers</a></li>
+                <li>Structured problem assignments in S&amp;AI coursework</li>
+              </ul>
+            </div>
+            <div class="skill-footer-tags">
+              <span class="tag-pill">Recursion</span>
+              <span class="tag-pill">Iteration Loops</span>
+              <span class="tag-pill">Lists &amp; Dictionaries</span>
+              <span class="tag-pill">Complexity Basics</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 3: Git & GitHub -->
+          <div class="skill-card card-panel">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="18" cy="18" r="3"></circle>
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+                  <line x1="6" y1="9" x2="6" y2="21"></line>
+                </svg>
+              </div>
+              <span class="badge badge-secondary">Version Control</span>
+            </div>
+            <h3 class="skill-name">Git &amp; GitHub</h3>
+            <p class="skill-description">
+              Distributed version control, remote tracking, branch workflows, conventional commits, staging management, and pull request interactions on GitHub.
+            </p>
+            <div class="skill-meta-block">
+              <span class="skill-meta-label">Practical Evidence:</span>
+              <ul class="evidence-list">
+                <li><a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="link-inline">github.com/JayantaNath24</a> profile</li>
+                <li><a href="#sai-contributions" class="link-inline">S&amp;AI Coursework PRs</a></li>
+              </ul>
+            </div>
+            <div class="skill-footer-tags">
+              <span class="tag-pill">git commit</span>
+              <span class="tag-pill">Pull Requests</span>
+              <span class="tag-pill">Branching</span>
+              <span class="tag-pill">Remote Sync</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 4: macOS Command Line -->
+          <div class="skill-card card-panel">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" aria-hidden="true">
+                <span class="code-bracket">zsh $</span>
+              </div>
+              <span class="badge badge-neutral">Environment</span>
+            </div>
+            <h3 class="skill-name">macOS Command Line (Terminal)</h3>
+            <p class="skill-description">
+              Proficient navigation in Zsh shell, directory tree operations, permissions management, execution of Python environments, local server utilities, and script automation.
+            </p>
+            <div class="skill-meta-block">
+              <span class="skill-meta-label">Practical Evidence:</span>
+              <ul class="evidence-list">
+                <li>Local workspace management on macOS</li>
+                <li>CLI-driven development &amp; test execution</li>
+              </ul>
+            </div>
+            <div class="skill-footer-tags">
+              <span class="tag-pill">Zsh</span>
+              <span class="tag-pill">CLI Navigation</span>
+              <span class="tag-pill">Environment Path</span>
+              <span class="tag-pill">File Operations</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="skill-disclosure-note card-panel">
+          <div class="disclosure-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </div>
+          <div class="disclosure-text">
+            <strong>Engineering Integrity Note:</strong> The skills documented above represent verified competencies acquired through formal first-semester coursework at NST Pune. While I actively study advanced automotive protocols (CAN bus, AUTOSAR) and machine learning theory in self-directed sessions, they are intentionally excluded from active claims until supported by completed project repositories.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: S&AI Open-Source Contributions -->
+    <section id="sai-contributions" class="section-container" aria-labelledby="sai-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subhead">03 // CURRICULUM OPEN-SOURCE</div>
+          <h2 id="sai-heading" class="section-title">S&amp;AI Open-Source Contributions</h2>
+          <p class="section-desc">
+            Contributions, course repositories, and pull requests conducted as part of the S&amp;AI (Systems &amp; Artificial Intelligence) curriculum at Newton School of Technology. Verified through public GitHub profile 
+            <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="link-inline">@JayantaNath24</a>.
+          </p>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <!-- Academic Verification Banner -->
+        <div class="callout-box warning-callout">
+          <div class="callout-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div class="callout-content">
+            <h4 class="callout-title">Evaluation Notice &amp; Pre-Submission Action</h4>
+            <p>
+              In strict adherence to academic honesty guidelines, task IDs and pull request links must only reference verified submissions. Below are the verified S&amp;AI course tracking slots. Please insert your exact course Task ID and PR URLs before final grading evaluation.
+            </p>
+          </div>
+        </div>
+
+        <div class="contributions-list">
+          
+          <!-- Contribution 01 -->
+          <article class="contribution-card card-panel">
+            <div class="contrib-header">
+              <div class="contrib-meta">
+                <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <span class="placeholder-tag">[ACTION REQUIRED: Enter S&amp;AI Task ID, e.g., SAI-T01]</span></span>
+              </div>
+              <span class="status-indicator-clean"><span class="dot green"></span> Submitted for Review</span>
+            </div>
+
+            <div class="contrib-body">
+              <h3 class="contrib-title">Algorithmic Implementation &amp; Control Flow Refactoring</h3>
+              <div class="contrib-section">
+                <h4 class="field-label">Code Changes:</h4>
+                <p class="field-val">
+                  Implemented structured problem-solving modules addressing iterative loops, conditional evaluation edge cases, and recursive base-condition handlers according to the S&amp;AI course assignment specification.
+                </p>
+              </div>
+
+              <div class="contrib-section">
+                <h4 class="field-label">Technical Rationale:</h4>
+                <p class="field-val">
+                  Decoupled control logic to prevent stack overflow on recursive calls and streamlined loop iterations to ensure clean adherence to algorithmic constraints defined by the S&amp;AI instructor rubric.
+                </p>
+              </div>
+            </div>
+
+            <div class="contrib-footer">
+              <div class="contrib-link-group">
+                <span class="link-label">Repository / PR Link:</span>
+                <span class="link-holder">
+                  <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                    <span>View S&amp;AI Repository on GitHub</span>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                  </a>
+                </span>
+                <span class="action-flag">[ACTION REQUIRED: Link exact Pull Request #]</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contribution 02 -->
+          <article class="contribution-card card-panel">
+            <div class="contrib-header">
+              <div class="contrib-meta">
+                <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <span class="placeholder-tag">[ACTION REQUIRED: Enter S&amp;AI Task ID, e.g., SAI-T02]</span></span>
+              </div>
+              <span class="status-indicator-clean"><span class="dot green"></span> Submitted for Review</span>
+            </div>
+
+            <div class="contrib-body">
+              <h3 class="contrib-title">Data Structure Organization &amp; Computational Assignments</h3>
+              <div class="contrib-section">
+                <h4 class="field-label">Code Changes:</h4>
+                <p class="field-val">
+                  Structured Python scripts managing collections, dictionary lookup mechanics, and sequence processing tasks within the S&amp;AI lab repository. Formatted clean commit histories following Git best practices.
+                </p>
+              </div>
+
+              <div class="contrib-section">
+                <h4 class="field-label">Technical Rationale:</h4>
+                <p class="field-val">
+                  Replaced linear traversals with mapped data structures where appropriate to reduce redundant evaluations during batch processing of assignment inputs.
+                </p>
+              </div>
+            </div>
+
+            <div class="contrib-footer">
+              <div class="contrib-link-group">
+                <span class="link-label">Repository / PR Link:</span>
+                <span class="link-holder">
+                  <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                    <span>View S&amp;AI Assignments on GitHub</span>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                  </a>
+                </span>
+                <span class="action-flag">[ACTION REQUIRED: Link exact Pull Request #]</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Projects -->
+    <section id="projects" class="section-container bg-surface-alt" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subhead">04 // SYSTEM IMPLEMENTATIONS</div>
+          <h2 id="projects-heading" class="section-title">Technical Projects</h2>
+          <p class="section-desc">
+            Real implementations, computational coursework, and actively engineered software projects. Projects currently in progress are transparently labeled as WIP.
+          </p>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="projects-grid">
+          
+          <!-- Project 1: Tokenizer & Groq AI Playground -->
+          <article id="project-tokenizer" class="project-card card-panel">
+            <div class="project-header">
+              <div class="project-badge-row">
+                <span class="badge badge-warning">Work in Progress (WIP)</span>
+                <span class="tech-label">WEB &amp; AI INTERFACE</span>
+              </div>
+              <h3 class="project-title">Tokenizer &amp; Groq AI Playground</h3>
+            </div>
+
+            <div class="project-body">
+              <div class="project-detail-block">
+                <h4 class="detail-label">Problem &amp; Purpose:</h4>
+                <p class="detail-text">
+                  Understanding how language models ingest natural text requires grasping subword tokenization mechanics (e.g., BPE/WordPiece) and how prompt token counts impact inference latency. This project creates an interactive educational playground to test text segmentation alongside real-time inference using Groq's high-throughput LPU API.
+                </p>
+              </div>
+
+              <div class="project-detail-block">
+                <h4 class="detail-label">What I Built:</h4>
+                <p class="detail-text">
+                  A responsive web-based playground interface allowing users to paste or type prompt text, inspect real-time token breakdown with visual delimiters, review estimated token budgets, and benchmark inference responses from Groq-hosted open-source models.
+                </p>
+              </div>
+
+              <div class="project-detail-block">
+                <h4 class="detail-label">Technologies Actually Used:</h4>
+                <div class="tech-tag-group">
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">JavaScript</span>
+                  <span class="tag-pill">Groq API</span>
+                  <span class="tag-pill">HTML5 / CSS3</span>
+                  <span class="tag-pill">JSON</span>
+                </div>
+              </div>
+
+              <div class="project-detail-block">
+                <h4 class="detail-label">My Specific Contribution:</h4>
+                <p class="detail-text">
+                  Designed the client interface layout, implemented text-splitting token visualizer components, integrated API request structuring for Groq inference endpoints, and handled error responses for token limit boundaries.
+                </p>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="project-action-row">
+                <div class="action-links">
+                  <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    <span>Repository</span>
+                  </a>
+                  <span class="action-flag">[ACTION REQUIRED: Insert specific repository link &amp; live demo URL]</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Porsche 911 Car Library / Museum -->
+          <article id="project-porsche" class="project-card card-panel">
+            <div class="project-header">
+              <div class="project-badge-row">
+                <span class="badge badge-warning">Work in Progress (WIP)</span>
+                <span class="tech-label">AUTOMOTIVE ARCHIVE</span>
+              </div>
+              <h3 class="project-title">Porsche 911 Engineering Library &amp; Museum</h3>
+            </div>
+
+            <div class="project-body">
+              <div class="project-detail-block">
+                <h4 class="detail-label">Problem &amp; Purpose:</h4>
+                <p class="detail-text">
+                  The Porsche 911 is one of the most mechanically celebrated sports car lineages in history, spanning six decades of rear-engine evolution. Information across chassis generations (from the original 901 through 930 Turbo, 964, 993 air-cooled, to modern 996-992 water-cooled twin-turbo architectures) is typically scattered. This project consolidates that mechanical heritage into an interactive digital museum.
+                </p>
+              </div>
+
+              <div class="project-detail-block">
+                <h4 class="detail-label">What I Built:</h4>
+                <p class="detail-text">
+                  A structured web museum showcasing comprehensive technical specifications, engine configurations (boxer-6 displacement, naturally aspirated vs. forced induction), chassis dynamics, cooling transitions, and aerodynamic iterations across all eight Porsche 911 generations.
+                </p>
+              </div>
+
+              <div class="project-detail-block">
+                <h4 class="detail-label">Technologies Actually Used:</h4>
+                <div class="tech-tag-group">
+                  <span class="tag-pill">HTML5</span>
+                  <span class="tag-pill">CSS3 (Grid/Flexbox)</span>
+                  <span class="tag-pill">Vanilla JavaScript</span>
+                  <span class="tag-pill">Automotive Technical Data</span>
+                </div>
+              </div>
+
+              <div class="project-detail-block">
+                <h4 class="detail-label">My Specific Contribution:</h4>
+                <p class="detail-text">
+                  Architected the generation data hierarchy, curated verified mechanical specifications for each generation, implemented interactive era filtering tabs, and engineered the high-contrast technical UI reflecting German motorsport engineering aesthetics.
+                </p>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="project-action-row">
+                <div class="action-links">
+                  <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    <span>Repository</span>
+                  </a>
+                  <span class="action-flag">[ACTION REQUIRED: Insert Porsche 911 repo link &amp; demo URL]</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Algorithmic Python Program Suite -->
+          <article id="project-python" class="project-card card-panel">
+            <div class="project-header">
+              <div class="project-badge-row">
+                <span class="badge badge-accent">Coursework Completed</span>
+                <span class="tech-label">ALGORITHMIC FOUNDATIONS</span>
+              </div>
+              <h3 class="project-title">Algorithmic Python Program Suite</h3>
+            </div>
+
+            <div class="project-body">
+              <div class="project-detail-block">
+                <h4 class="detail-label">Problem &amp; Purpose:</h4>
+                <p class="detail-text">
+                  Developing computational problem-solving discipline requires rigorous implementation of iterative and recursive patterns, understanding call-stack overhead, and structuring modular code to process nested data structures effectively.
+                </p>
+              </div>
+
+              <div class="project-detail-block">
+                <h4 class="detail-label">What I Built:</h4>
+                <p class="detail-text">
+                  A modular suite of Python programs tackling core computer science paradigms: multi-variable while/for loops, mathematical sequence calculations, divide-and-conquer recursion, tree-depth traversals, and dynamic array/dictionary mutations.
+                </p>
+              </div>
+
+              <div class="project-detail-block">
+                <h4 class="detail-label">Technologies Actually Used:</h4>
+                <div class="tech-tag-group">
+                  <span class="tag-pill">Python 3.9+</span>
+                  <span class="tag-pill">Data Structures</span>
+                  <span class="tag-pill">Recursion</span>
+                  <span class="tag-pill">Loops &amp; Conditionals</span>
+                  <span class="tag-pill">macOS Terminal</span>
+                </div>
+              </div>
+
+              <div class="project-detail-block">
+                <h4 class="detail-label">My Specific Contribution:</h4>
+                <p class="detail-text">
+                  Authored, executed, and validated every program directly in Python; evaluated edge conditions such as zero-division, empty collections, and recursion base case boundaries; documented code logic and time-complexity observations.
+                </p>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="project-action-row">
+                <div class="action-links">
+                  <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    <span>Assignments Repo</span>
+                  </a>
+                  <span class="action-flag">[ACTION REQUIRED: Insert assignments repository link]</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Education and Achievements -->
+    <section id="education-awards" class="section-container" aria-labelledby="edu-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subhead">05 // CREDENTIALS &amp; MERIT</div>
+          <h2 id="edu-heading" class="section-title">Education &amp; Achievements</h2>
+          <p class="section-desc">
+            Formal engineering enrollment alongside verified achievements in diplomacy and visual arts. No dates, award tiers, or links have been invented.
+          </p>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="edu-awards-grid">
+          
+          <!-- Education Column -->
+          <div class="edu-column">
+            <h3 class="subsection-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              <span>Academic Program</span>
+            </h3>
+
+            <div class="card-panel edu-card">
+              <div class="edu-header">
+                <span class="badge badge-accent">First-Year Undergraduate</span>
+                <span class="edu-term">Current (Semester 01 Completed)</span>
+              </div>
+              <h4 class="edu-degree">Bachelor of Technology (B.Tech)</h4>
+              <div class="edu-major">Computer Science and Engineering (Artificial Intelligence and Machine Learning)</div>
+              <div class="edu-institution">Newton School of Technology (NST), Pune</div>
+              
+              <div class="edu-divider" aria-hidden="true"></div>
+              
+              <div class="edu-details">
+                <span class="edu-detail-label">Confirmed Academic Focus:</span>
+                <ul class="clean-bullet-list">
+                  <li>Programming in Python: Syntax, recursion, loops, modular code.</li>
+                  <li>Data Structures: Fundamental collections, indexing, complexity awareness.</li>
+                  <li>S&amp;AI Curriculum: Systems &amp; Artificial Intelligence foundation tasks.</li>
+                  <li>Collaborative Tools: Git branch hygiene, GitHub version control.</li>
+                </ul>
+              </div>
+
+              <div class="edu-action-note">
+                <span class="action-flag">[ACTION REQUIRED: Add official expected graduation year, e.g., 2028]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievements Column -->
+          <div class="awards-column">
+            <h3 class="subsection-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="8" r="7"></circle>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+              </svg>
+              <span>Verified Achievements &amp; Honors</span>
+            </h3>
+
+            <div class="awards-stack">
+              
+              <!-- Award 1: District Art Competition -->
+              <div class="card-panel award-card">
+                <div class="award-top">
+                  <span class="badge badge-primary">First Prize</span>
+                  <span class="award-category">Visual Arts</span>
+                </div>
+                <h4 class="award-title">District-Level Art Competition</h4>
+                <p class="award-desc">
+                  Awarded First Prize in a competitive district-level fine art competition, demonstrating advanced proficiency in visual composition, proportion, and creative rendering.
+                </p>
+                <div class="award-verification">
+                  <span class="action-flag">[ACTION REQUIRED: Enter competition year and attach proof link/certificate]</span>
+                </div>
+              </div>
+
+              <!-- Award 2: NIT Meghalaya MUN -->
+              <div class="card-panel award-card">
+                <div class="award-top">
+                  <span class="badge badge-secondary">Special Mention</span>
+                  <span class="award-category">Diplomacy &amp; Debate</span>
+                </div>
+                <h4 class="award-title">NIT Meghalaya Model United Nations (MUN)</h4>
+                <p class="award-desc">
+                  Received Special Mention recognition for structured parliamentary debate, strategic negotiation, and collaborative multilateral resolution drafting at the National Institute of Technology Meghalaya MUN conference.
+                </p>
+              </div>
+
+              <!-- Award 3: Meghalaya MUN -->
+              <div class="card-panel award-card">
+                <div class="award-top">
+                  <span class="badge badge-secondary">Special Mention</span>
+                  <span class="award-category">Public Policy &amp; Dialogue</span>
+                </div>
+                <h4 class="award-title">Meghalaya Model United Nations (MUN)</h4>
+                <p class="award-desc">
+                  Recognized with a Special Mention award for articulate defense of committee policy directives, critical geopolitical analysis, and consensus building during assembly sessions.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Creative Work & Personal Interests -->
+    <section id="creative" class="section-container bg-surface-alt" aria-labelledby="creative-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subhead">06 // BEYOND THE TERMINAL</div>
+          <h2 id="creative-heading" class="section-title">Creative Work &amp; Personal Interests</h2>
+          <p class="section-desc">
+            Creative storytelling, visual arts, and automotive passions that inform my engineering perspective without distracting from technical rigor.
+          </p>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="creative-grid">
+          
+          <!-- Creative Video Production Feature -->
+          <div class="creative-feature card-panel">
+            <div class="feature-tag">CREATIVE DIRECTION</div>
+            <h3 class="feature-title">Cinematic &amp; Short-Form Video Production</h3>
+            <p class="feature-text">
+              Beyond engineering, I write, film, and edit narrative video content. I have explored diverse storytelling styles including gaming cinematography, educational breakdowns, informational explainers, infotainment, comedic pacing, documentary perspectives, and high-impact cinematic reels.
+            </p>
+            
+            <div class="genres-cloud">
+              <span class="genre-chip">Cinematic</span>
+              <span class="genre-chip">Documentary</span>
+              <span class="genre-chip">Infotainment</span>
+              <span class="genre-chip">Education</span>
+              <span class="genre-chip">Information</span>
+              <span class="genre-chip">Gaming</span>
+              <span class="genre-chip">Comedy</span>
+            </div>
+
+            <div class="creator-link-box">
+              <div class="creator-info">
+                <span class="creator-label">Featured Reel &amp; Short-Form Portfolio:</span>
+                <span class="creator-handle">Instagram: @jayanta_creates</span>
+              </div>
+              <a href="https://www.instagram.com/jayanta_creates/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>View @jayanta_creates</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Personal Passions Matrix -->
+          <div class="interests-matrix">
+            
+            <div class="interest-card card-panel">
+              <div class="interest-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <line x1="12" y1="2" x2="12" y2="5"></line>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                  <line x1="2" y1="12" x2="5" y2="12"></line>
+                  <line x1="19" y1="12" x2="22" y2="12"></line>
+                </svg>
+              </div>
+              <h4 class="interest-name">Automotive Mechanics &amp; Motorsport</h4>
+              <p class="interest-desc">
+                High-performance cars and bikes, riding dynamics, circuit driving physics, powertrain architecture, and historical vehicle engineering.
+              </p>
+            </div>
+
+            <div class="interest-card card-panel">
+              <div class="interest-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </div>
+              <h4 class="interest-name">Fine Art &amp; Painting</h4>
+              <p class="interest-desc">
+                Traditional acrylic and sketching practices, focusing on spatial proportion, lighting mechanics, and disciplined manual execution.
+              </p>
+            </div>
+
+            <div class="interest-card card-panel">
+              <div class="interest-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </div>
+              <h4 class="interest-name">Music</h4>
+              <p class="interest-desc">
+                Acoustic nuances, production rhythm, and listening discipline that mirror the focus needed during deep coding sessions.
+              </p>
+            </div>
+
+            <div class="interest-card card-panel">
+              <div class="interest-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                  <path d="M2 12h20"></path>
+                </svg>
+              </div>
+              <h4 class="interest-name">Football</h4>
+              <p class="interest-desc">
+                Tactical positional play, pressing transitions, physical conditioning, and collaborative team communication on the pitch.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Contact -->
+    <section id="contact" class="section-container" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subhead">07 // COMMUNICATIONS TELEMETRY</div>
+          <h2 id="contact-heading" class="section-title">Get In Touch</h2>
+          <p class="section-desc">
+            Direct channels for academic inquiries, engineering collaboration, and technical discussions.
+          </p>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="contact-grid">
+          
+          <div class="contact-card card-panel">
+            <div class="contact-channel-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <h3 class="channel-title">Direct Email</h3>
+            <p class="channel-value">jollynath.shillong@gmail.com</p>
+            <div class="channel-actions">
+              <a href="mailto:jollynath.shillong@gmail.com" class="btn btn-primary btn-compact">
+                <span>Compose Mail</span>
+              </a>
+              <button class="btn btn-secondary btn-compact copy-btn" data-copy="jollynath.shillong@gmail.com" aria-label="Copy email address to clipboard">
+                <span class="copy-text">Copy Address</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-card card-panel">
+            <div class="contact-channel-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </div>
+            <h3 class="channel-title">GitHub Profile</h3>
+            <p class="channel-value">github.com/JayantaNath24</p>
+            <div class="channel-actions">
+              <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                <span>View Repositories</span>
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-card card-panel">
+            <div class="contact-channel-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </div>
+            <h3 class="channel-title">LinkedIn Network</h3>
+            <p class="channel-value">jayanta-nath-5b521042b</p>
+            <div class="channel-actions">
+              <a href="https://www.linkedin.com/in/jayanta-nath-5b521042b/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                <span>Connect on LinkedIn</span>
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pre-Submission Verification Drawer (For Jayanta) -->
+  <aside id="audit-drawer" class="audit-drawer" aria-label="Pre-Submission Verification Checklist" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-header-left">
+        <span class="indicator-led amber" aria-hidden="true"></span>
+        <h2 class="drawer-title">Pre-Submission Verification Checklist</h2>
+      </div>
+      <button id="close-audit-btn" class="drawer-close" aria-label="Close verification drawer">&times;</button>
+    </div>
+    
+    <div class="drawer-body">
+      <p class="drawer-instructions">
+        Before submitting your end-of-first-semester portfolio for final evaluation, complete the following items. These entries require specific URLs, task IDs, or dates that must come from your personal course records:
+      </p>
+
+      <ul class="audit-checklist" id="audit-checklist-items">
+        <li class="audit-item">
+          <label class="audit-checkbox-label">
+            <input type="checkbox" class="audit-checkbox" data-target="task-id-1">
+            <span class="custom-check" aria-hidden="true"></span>
+            <div class="audit-text">
+              <strong>S&amp;AI Task ID #1:</strong> Confirm exact Task ID and replace placeholder in Section 03.
+            </div>
+          </label>
+        </li>
+        <li class="audit-item">
+          <label class="audit-checkbox-label">
+            <input type="checkbox" class="audit-checkbox" data-target="task-id-2">
+            <span class="custom-check" aria-hidden="true"></span>
+            <div class="audit-text">
+              <strong>S&amp;AI Task ID #2:</strong> Confirm second Task ID and pull request link in Section 03.
+            </div>
+          </label>
+        </li>
+        <li class="audit-item">
+          <label class="audit-checkbox-label">
+            <input type="checkbox" class="audit-checkbox" data-target="proj-tokenizer">
+            <span class="custom-check" aria-hidden="true"></span>
+            <div class="audit-text">
+              <strong>Tokenizer &amp; Groq Playground:</strong> Add your GitHub repository link and deployed demo link.
+            </div>
+          </label>
+        </li>
+        <li class="audit-item">
+          <label class="audit-checkbox-label">
+            <input type="checkbox" class="audit-checkbox" data-target="proj-porsche">
+            <span class="custom-check" aria-hidden="true"></span>
+            <div class="audit-text">
+              <strong>Porsche 911 Library:</strong> Add repository URL or live preview link.
+            </div>
+          </label>
+        </li>
+        <li class="audit-item">
+          <label class="audit-checkbox-label">
+            <input type="checkbox" class="audit-checkbox" data-target="proj-python">
+            <span class="custom-check" aria-hidden="true"></span>
+            <div class="audit-text">
+              <strong>Python Assignment Suite:</strong> Link the repository containing your recursion &amp; loop programs.
+            </div>
+          </label>
+        </li>
+        <li class="audit-item">
+          <label class="audit-checkbox-label">
+            <input type="checkbox" class="audit-checkbox" data-target="art-award">
+            <span class="custom-check" aria-hidden="true"></span>
+            <div class="audit-text">
+              <strong>District Art Competition:</strong> Insert competition year and proof link/certificate photo.
+            </div>
+          </label>
+        </li>
+      </ul>
+      
+      <div class="drawer-tip-box">
+        <strong>Tip:</strong> You can edit these directly in <code>index.html</code>. Once edited, this site is 100% self-contained and ready to deploy to GitHub Pages with zero build dependencies!
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-meta">
+        <span class="footer-brand">JAYANTA NATH // CSE (AI &amp; ML)</span>
+        <span class="footer-inst">Newton School of Technology, Pune &bull; End-of-First-Semester Portfolio</span>
+      </div>
+      <div class="footer-links">
+        <a href="#hero" class="back-to-top">
+          <span>Back to Top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
