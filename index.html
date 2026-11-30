@@ -76,7 +76,7 @@
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
           </svg>
           <span class="btn-text">Audit Checklist</span>
-          <span class="badge badge-warning" id="audit-pending-count">6</span>
+          <span class="badge badge-warning" id="audit-pending-count">4</span>
         </button>
         <button id="mobile-menu-btn" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
           <span class="hamburger-box">
@@ -463,110 +463,391 @@
         </div>
 
         <!-- Academic Verification Banner -->
-        <div class="callout-box warning-callout">
-          <div class="callout-icon" aria-hidden="true">
+        <div class="callout-box info-callout" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399;">
+          <div class="callout-icon" aria-hidden="true" style="color: #34d399;">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-              <line x1="12" y1="9" x2="12" y2="13"></line>
-              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
           </div>
           <div class="callout-content">
-            <h4 class="callout-title">Evaluation Notice &amp; Pre-Submission Action</h4>
-            <p>
-              In strict adherence to academic honesty guidelines, task IDs and pull request links must only reference verified submissions. Below are the verified S&amp;AI course tracking slots. Please insert your exact course Task ID and PR URLs before final grading evaluation.
+            <h4 class="callout-title" style="color: #6ee7b7;">10 Verified Coursework Contributions (R10-T051 to R10-T060)</h4>
+            <p style="color: #a7f3d0; font-size: 0.9rem; line-height: 1.5; margin-top: 0.25rem;">
+              All 10 tasks have been implemented, tested with self-tests, and submitted via pull requests to the official S&amp;AI repository 
+              (<code>S-AI-Projects/free-programming-books</code>) from personal student branches on 
+              <code>JayantaNath24/free-programming-books</code>.
             </p>
           </div>
         </div>
 
         <div class="contributions-list">
           
-          <!-- Contribution 01 -->
+          <!-- Contribution 01: R10-T051 -->
           <article class="contribution-card card-panel">
             <div class="contrib-header">
               <div class="contrib-meta">
                 <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
-                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <span class="placeholder-tag">[ACTION REQUIRED: Enter S&amp;AI Task ID, e.g., SAI-T01]</span></span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <strong>R10-T051</strong></span>
               </div>
-              <span class="status-indicator-clean"><span class="dot green"></span> Submitted for Review</span>
+              <span class="status-indicator-clean"><span class="dot green"></span> PR #71 (Open)</span>
             </div>
-
             <div class="contrib-body">
-              <h3 class="contrib-title">Algorithmic Implementation &amp; Control Flow Refactoring</h3>
+              <h3 class="contrib-title">Course Link Checker for free-courses-ne.md</h3>
               <div class="contrib-section">
                 <h4 class="field-label">Code Changes:</h4>
                 <p class="field-val">
-                  Implemented structured problem-solving modules addressing iterative loops, conditional evaluation edge cases, and recursive base-condition handlers according to the S&amp;AI course assignment specification.
+                  Implemented an offline AST and regex link parser in <code>tools/course_checks/r10-t051.py</code>. Ignores fake links inside fenced code blocks while preserving genuine URLs containing fragments (<code>#...</code>) and query parameters.
                 </p>
               </div>
-
               <div class="contrib-section">
                 <h4 class="field-label">Technical Rationale:</h4>
                 <p class="field-val">
-                  Decoupled control logic to prevent stack overflow on recursive calls and streamlined loop iterations to ensure clean adherence to algorithmic constraints defined by the S&amp;AI instructor rubric.
+                  Makes zero live requests during routine validation, guaranteeing that valid educational links are never accidentally removed due to network jitter or automated crawler failures.
                 </p>
               </div>
             </div>
-
             <div class="contrib-footer">
               <div class="contrib-link-group">
-                <span class="link-label">Repository / PR Link:</span>
-                <span class="link-holder">
-                  <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
-                    <span>View S&amp;AI Repository on GitHub</span>
-                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                      <polyline points="15 3 21 3 21 9"></polyline>
-                      <line x1="10" y1="14" x2="21" y2="3"></line>
-                    </svg>
-                  </a>
-                </span>
-                <span class="action-flag">[ACTION REQUIRED: Link exact Pull Request #]</span>
+                <a href="https://github.com/S-AI-Projects/free-programming-books/pull/71" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">
+                  <span>View PR #71</span>
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com/JayantaNath24/free-programming-books/tree/student/e26b07f0656/R10-T051" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                  <span>Branch: R10-T051</span>
+                </a>
               </div>
             </div>
           </article>
 
-          <!-- Contribution 02 -->
+          <!-- Contribution 02: R10-T052 -->
           <article class="contribution-card card-panel">
             <div class="contrib-header">
               <div class="contrib-meta">
                 <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
-                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <span class="placeholder-tag">[ACTION REQUIRED: Enter S&amp;AI Task ID, e.g., SAI-T02]</span></span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <strong>R10-T052</strong></span>
               </div>
-              <span class="status-indicator-clean"><span class="dot green"></span> Submitted for Review</span>
+              <span class="status-indicator-clean"><span class="dot green"></span> PR #78 (Open)</span>
             </div>
-
             <div class="contrib-body">
-              <h3 class="contrib-title">Data Structure Organization &amp; Computational Assignments</h3>
+              <h3 class="contrib-title">HTTP Redirect Chain &amp; Invariant Checker</h3>
               <div class="contrib-section">
                 <h4 class="field-label">Code Changes:</h4>
                 <p class="field-val">
-                  Structured Python scripts managing collections, dictionary lookup mechanics, and sequence processing tasks within the S&amp;AI lab repository. Formatted clean commit histories following Git best practices.
+                  Authored <code>tools/course_checks/r10-t052.py</code> to follow and record redirect chains, capturing the final URL, observation timestamp, and deterministic recommended actions (<code>keep</code>, <code>update</code>, <code>retry_later</code>, <code>manual_review</code>).
                 </p>
               </div>
-
               <div class="contrib-section">
                 <h4 class="field-label">Technical Rationale:</h4>
                 <p class="field-val">
-                  Replaced linear traversals with mapped data structures where appropriate to reduce redundant evaluations during batch processing of assignment inputs.
+                  Differentiates intentional permanent 301 migrations from temporary 302/307 redirections. Never outputs destructive remove actions without manual verification.
                 </p>
               </div>
             </div>
-
             <div class="contrib-footer">
               <div class="contrib-link-group">
-                <span class="link-label">Repository / PR Link:</span>
-                <span class="link-holder">
-                  <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
-                    <span>View S&amp;AI Assignments on GitHub</span>
-                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                      <polyline points="15 3 21 3 21 9"></polyline>
-                      <line x1="10" y1="14" x2="21" y2="3"></line>
-                    </svg>
-                  </a>
-                </span>
-                <span class="action-flag">[ACTION REQUIRED: Link exact Pull Request #]</span>
+                <a href="https://github.com/S-AI-Projects/free-programming-books/pull/78" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">
+                  <span>View PR #78</span>
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com/JayantaNath24/free-programming-books/tree/student/e26b07f0656/R10-T052" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                  <span>Branch: R10-T052</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contribution 03: R10-T053 -->
+          <article class="contribution-card card-panel">
+            <div class="contrib-header">
+              <div class="contrib-meta">
+                <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <strong>R10-T053</strong></span>
+              </div>
+              <span class="status-indicator-clean"><span class="dot green"></span> PR #77 (Open)</span>
+            </div>
+            <div class="contrib-body">
+              <h3 class="contrib-title">Automated URL Duplicate Detection Suite</h3>
+              <div class="contrib-section">
+                <h4 class="field-label">Code Changes:</h4>
+                <p class="field-val">
+                  Built <code>tools/course_checks/r10-t053.py</code> to separate exact URL duplicates from probable duplicates (differing only by protocol <code>http/https</code>, <code>www.</code> prefix, or trailing slashes).
+                </p>
+              </div>
+              <div class="contrib-section">
+                <h4 class="field-label">Technical Rationale:</h4>
+                <p class="field-val">
+                  Accurately preserves distinct page anchors (e.g., <code>#install</code> vs <code>#usage</code>) as unique resources, avoiding false-positive de-duplications.
+                </p>
+              </div>
+            </div>
+            <div class="contrib-footer">
+              <div class="contrib-link-group">
+                <a href="https://github.com/S-AI-Projects/free-programming-books/pull/77" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">
+                  <span>View PR #77</span>
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com/JayantaNath24/free-programming-books/tree/student/e26b07f0656/R10-T053" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                  <span>Branch: R10-T053</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contribution 04: R10-T054 -->
+          <article class="contribution-card card-panel">
+            <div class="contrib-header">
+              <div class="contrib-meta">
+                <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <strong>R10-T054</strong></span>
+              </div>
+              <span class="status-indicator-clean"><span class="dot green"></span> PR #76 (Open)</span>
+            </div>
+            <div class="contrib-body">
+              <h3 class="contrib-title">Category Placement &amp; Heading Hierarchy Validator</h3>
+              <div class="contrib-section">
+                <h4 class="field-label">Code Changes:</h4>
+                <p class="field-val">
+                  Developed <code>tools/course_checks/r10-t054.py</code> to map entries directly to parent headings and source line coordinates. Detects repeated headings and improper hierarchy steps.
+                </p>
+              </div>
+              <div class="contrib-section">
+                <h4 class="field-label">Technical Rationale:</h4>
+                <p class="field-val">
+                  Enforces consistent document tree topology, which is essential for accurate automated document rendering and index generation across catalogue files.
+                </p>
+              </div>
+            </div>
+            <div class="contrib-footer">
+              <div class="contrib-link-group">
+                <a href="https://github.com/S-AI-Projects/free-programming-books/pull/76" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">
+                  <span>View PR #76</span>
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com/JayantaNath24/free-programming-books/tree/student/e26b07f0656/R10-T054" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                  <span>Branch: R10-T054</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contribution 05: R10-T055 -->
+          <article class="contribution-card card-panel">
+            <div class="contrib-header">
+              <div class="contrib-meta">
+                <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <strong>R10-T055</strong></span>
+              </div>
+              <span class="status-indicator-clean"><span class="dot green"></span> PR #79 (Open)</span>
+            </div>
+            <div class="contrib-body">
+              <h3 class="contrib-title">Course Entry Metadata Verification Suite</h3>
+              <div class="contrib-section">
+                <h4 class="field-label">Code Changes:</h4>
+                <p class="field-val">
+                  Implemented metadata validation in <code>tools/course_checks/r10-t055.py</code> for entries in <code>books/free-programming-books-subjects.md</code>, generating offline reports with optional <code>--live</code> HEAD requests.
+                </p>
+              </div>
+              <div class="contrib-section">
+                <h4 class="field-label">Technical Rationale:</h4>
+                <p class="field-val">
+                  Verifies that author, language, and licensing metadata conform to repository standards, generating verifiable cryptographic evidence tables.
+                </p>
+              </div>
+            </div>
+            <div class="contrib-footer">
+              <div class="contrib-link-group">
+                <a href="https://github.com/S-AI-Projects/free-programming-books/pull/79" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">
+                  <span>View PR #79</span>
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com/JayantaNath24/free-programming-books/tree/student/e26b07f0656/R10-T055" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                  <span>Branch: R10-T055</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contribution 06: R10-T056 -->
+          <article class="contribution-card card-panel">
+            <div class="contrib-header">
+              <div class="contrib-meta">
+                <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <strong>R10-T056</strong></span>
+              </div>
+              <span class="status-indicator-clean"><span class="dot green"></span> PR #80 (Open)</span>
+            </div>
+            <div class="contrib-body">
+              <h3 class="contrib-title">Offline Course Entry Validator for Chinese Catalog (free-courses-zh.md)</h3>
+              <div class="contrib-section">
+                <h4 class="field-label">Code Changes:</h4>
+                <p class="field-val">
+                  Created <code>tools/course_checks/r10-t056.py</code> with 4 comprehensive offline test fixtures validating Markdown list rows, Unicode Chinese characters, and encoded URLs while preserving source line indices.
+                </p>
+              </div>
+              <div class="contrib-section">
+                <h4 class="field-label">Technical Rationale:</h4>
+                <p class="field-val">
+                  Guarantees multi-byte UTF-8 characters and localized URL percent-encodings do not cause parsing regressions in international course catalogs.
+                </p>
+              </div>
+            </div>
+            <div class="contrib-footer">
+              <div class="contrib-link-group">
+                <a href="https://github.com/S-AI-Projects/free-programming-books/pull/80" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">
+                  <span>View PR #80</span>
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com/JayantaNath24/free-programming-books/tree/student/e26b07f0656/R10-T056" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                  <span>Branch: R10-T056</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contribution 07: R10-T057 -->
+          <article class="contribution-card card-panel">
+            <div class="contrib-header">
+              <div class="contrib-meta">
+                <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <strong>R10-T057</strong></span>
+              </div>
+              <span class="status-indicator-clean"><span class="dot green"></span> PR #75 (Open)</span>
+            </div>
+            <div class="contrib-body">
+              <h3 class="contrib-title">HTTP Link Failure Classification Engine</h3>
+              <div class="contrib-section">
+                <h4 class="field-label">Code Changes:</h4>
+                <p class="field-val">
+                  Engineered <code>tools/course_checks/r10-t057.py</code> featuring HEAD inspection with GET fallback for 400/403/405/501 responses, and distinct handling for 429 rate limits, timeouts, and connection errors.
+                </p>
+              </div>
+              <div class="contrib-section">
+                <h4 class="field-label">Technical Rationale:</h4>
+                <p class="field-val">
+                  Prevents false deletions caused by CDN security challenges or rate-limiting firewalls returning 403 or 429 to HEAD requests.
+                </p>
+              </div>
+            </div>
+            <div class="contrib-footer">
+              <div class="contrib-link-group">
+                <a href="https://github.com/S-AI-Projects/free-programming-books/pull/75" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">
+                  <span>View PR #75</span>
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com/JayantaNath24/free-programming-books/tree/student/e26b07f0656/R10-T057" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                  <span>Branch: R10-T057</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contribution 08: R10-T058 -->
+          <article class="contribution-card card-panel">
+            <div class="contrib-header">
+              <div class="contrib-meta">
+                <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <strong>R10-T058</strong></span>
+              </div>
+              <span class="status-indicator-clean"><span class="dot green"></span> PR #74 (Open)</span>
+            </div>
+            <div class="contrib-body">
+              <h3 class="contrib-title">Markdown List Formatting &amp; Heading Checker</h3>
+              <div class="contrib-section">
+                <h4 class="field-label">Code Changes:</h4>
+                <p class="field-val">
+                  Built <code>tools/course_checks/r10-t058.py</code> to catch malformed list syntax (missing closing parentheses, missing space after bullet) and heading jumps (e.g. H1 directly followed by H3) with exact line numbers.
+                </p>
+              </div>
+              <div class="contrib-section">
+                <h4 class="field-label">Technical Rationale:</h4>
+                <p class="field-val">
+                  Automates strict linting and alphabetical ordering verification across educational markdown repositories with high contributor volume.
+                </p>
+              </div>
+            </div>
+            <div class="contrib-footer">
+              <div class="contrib-link-group">
+                <a href="https://github.com/S-AI-Projects/free-programming-books/pull/74" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">
+                  <span>View PR #74</span>
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com/JayantaNath24/free-programming-books/tree/student/e26b07f0656/R10-T058" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                  <span>Branch: R10-T058</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contribution 09: R10-T059 -->
+          <article class="contribution-card card-panel">
+            <div class="contrib-header">
+              <div class="contrib-meta">
+                <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <strong>R10-T059</strong></span>
+              </div>
+              <span class="status-indicator-clean"><span class="dot green"></span> PR #73 (Open)</span>
+            </div>
+            <div class="contrib-body">
+              <h3 class="contrib-title">Course Access Requirements Verification Checker</h3>
+              <div class="contrib-section">
+                <h4 class="field-label">Code Changes:</h4>
+                <p class="field-val">
+                  Implemented unauthenticated, stateless access verification in <code>tools/course_checks/r10-t059.py</code>, categorizing links into <code>open_no_login</code>, <code>login_required</code>, or paywalled.
+                </p>
+              </div>
+              <div class="contrib-section">
+                <h4 class="field-label">Technical Rationale:</h4>
+                <p class="field-val">
+                  Ensures resources in the catalog remain freely accessible without requiring accounts, paywalls, or personal data tracking.
+                </p>
+              </div>
+            </div>
+            <div class="contrib-footer">
+              <div class="contrib-link-group">
+                <a href="https://github.com/S-AI-Projects/free-programming-books/pull/73" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">
+                  <span>View PR #73</span>
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com/JayantaNath24/free-programming-books/tree/student/e26b07f0656/R10-T059" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                  <span>Branch: R10-T059</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contribution 10: R10-T060 -->
+          <article class="contribution-card card-panel">
+            <div class="contrib-header">
+              <div class="contrib-meta">
+                <span class="badge badge-accent">TASK // S&amp;AI COURSEWORK</span>
+                <span class="task-id-badge"><span class="lbl">TASK ID:</span> <strong>R10-T060</strong></span>
+              </div>
+              <span class="status-indicator-clean"><span class="dot green"></span> PR #72 (Open)</span>
+            </div>
+            <div class="contrib-body">
+              <h3 class="contrib-title">Scoped Coursework Maintenance Pass &amp; Invariant Report</h3>
+              <div class="contrib-section">
+                <h4 class="field-label">Code Changes:</h4>
+                <p class="field-val">
+                  Developed <code>tools/course_checks/r10-t060.py</code> to execute a scoped, reproducible maintenance pass, generating line-accurate inspection reports and validating cryptographic SHA-256 catalogue invariance.
+                </p>
+              </div>
+              <div class="contrib-section">
+                <h4 class="field-label">Technical Rationale:</h4>
+                <p class="field-val">
+                  Decouples factual observations from editorial changes, ensuring catalogue documents remain strictly invariant during passive inspection.
+                </p>
+              </div>
+            </div>
+            <div class="contrib-footer">
+              <div class="contrib-link-group">
+                <a href="https://github.com/S-AI-Projects/free-programming-books/pull/72" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">
+                  <span>View PR #72</span>
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com/JayantaNath24/free-programming-books/tree/student/e26b07f0656/R10-T060" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                  <span>Branch: R10-T060</span>
+                </a>
               </div>
             </div>
           </article>
@@ -636,13 +917,20 @@
             <div class="project-footer">
               <div class="project-action-row">
                 <div class="action-links">
-                  <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
-                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                    <span>Repository</span>
-                  </a>
-                  <span class="action-flag">[ACTION REQUIRED: Insert specific repository link &amp; live demo URL]</span>
+                  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <a href="https://github.com/JayantaNath24/Tokenizer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                      <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                      </svg>
+                      <span>Tokenizer Repo</span>
+                    </a>
+                    <a href="https://github.com/JayantaNath24/ignite-ai-playground" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                      <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                      </svg>
+                      <span>Ignite AI Playground Repo</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1090,60 +1378,67 @@
       </p>
 
       <ul class="audit-checklist" id="audit-checklist-items">
-        <li class="audit-item">
+
+        <li class="audit-item" style="border-left: 2px solid var(--accent-green); opacity: 0.65;">
           <label class="audit-checkbox-label">
-            <input type="checkbox" class="audit-checkbox" data-target="task-id-1">
+            <input type="checkbox" class="audit-checkbox" data-target="sai-prs" checked>
             <span class="custom-check" aria-hidden="true"></span>
             <div class="audit-text">
-              <strong>S&amp;AI Task ID #1:</strong> Confirm exact Task ID and replace placeholder in Section 03.
+              <strong>✅ S&amp;AI Contributions (R10-T051 to R10-T060):</strong> All 10 tasks verified with real PR links (#71–#80) and branch links from your fork. No action needed.
             </div>
           </label>
         </li>
-        <li class="audit-item">
-          <label class="audit-checkbox-label">
-            <input type="checkbox" class="audit-checkbox" data-target="task-id-2">
-            <span class="custom-check" aria-hidden="true"></span>
-            <div class="audit-text">
-              <strong>S&amp;AI Task ID #2:</strong> Confirm second Task ID and pull request link in Section 03.
-            </div>
-          </label>
-        </li>
-        <li class="audit-item">
-          <label class="audit-checkbox-label">
-            <input type="checkbox" class="audit-checkbox" data-target="proj-tokenizer">
-            <span class="custom-check" aria-hidden="true"></span>
-            <div class="audit-text">
-              <strong>Tokenizer &amp; Groq Playground:</strong> Add your GitHub repository link and deployed demo link.
-            </div>
-          </label>
-        </li>
+
         <li class="audit-item">
           <label class="audit-checkbox-label">
             <input type="checkbox" class="audit-checkbox" data-target="proj-porsche">
             <span class="custom-check" aria-hidden="true"></span>
             <div class="audit-text">
-              <strong>Porsche 911 Library:</strong> Add repository URL or live preview link.
+              <strong>Porsche 911 Library:</strong> If you have a dedicated repository, replace the placeholder link in the Projects section with the exact URL.
             </div>
           </label>
         </li>
+
         <li class="audit-item">
           <label class="audit-checkbox-label">
             <input type="checkbox" class="audit-checkbox" data-target="proj-python">
             <span class="custom-check" aria-hidden="true"></span>
             <div class="audit-text">
-              <strong>Python Assignment Suite:</strong> Link the repository containing your recursion &amp; loop programs.
+              <strong>Python Assignment Suite:</strong> Link the specific repository or folder containing your recursion &amp; loop programs if separate from S&amp;AI coursework.
             </div>
           </label>
         </li>
+
         <li class="audit-item">
           <label class="audit-checkbox-label">
             <input type="checkbox" class="audit-checkbox" data-target="art-award">
             <span class="custom-check" aria-hidden="true"></span>
             <div class="audit-text">
-              <strong>District Art Competition:</strong> Insert competition year and proof link/certificate photo.
+              <strong>District Art Competition:</strong> Insert the competition year and a certificate scan or proof link in the Education &amp; Achievements section.
             </div>
           </label>
         </li>
+
+        <li class="audit-item">
+          <label class="audit-checkbox-label">
+            <input type="checkbox" class="audit-checkbox" data-target="grad-year">
+            <span class="custom-check" aria-hidden="true"></span>
+            <div class="audit-text">
+              <strong>Expected Graduation Year:</strong> Add your expected graduation year (e.g. 2028) to the Education card.
+            </div>
+          </label>
+        </li>
+
+        <li class="audit-item">
+          <label class="audit-checkbox-label">
+            <input type="checkbox" class="audit-checkbox" data-target="live-demo">
+            <span class="custom-check" aria-hidden="true"></span>
+            <div class="audit-text">
+              <strong>Live Demo URL (Tokenizer / Ignite AI):</strong> If either project has a deployed URL (Vercel, GitHub Pages, etc.), add it to the Projects section buttons.
+            </div>
+          </label>
+        </li>
+
       </ul>
       
       <div class="drawer-tip-box">
