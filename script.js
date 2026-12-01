@@ -1,11 +1,20 @@
 /**
- * Jayanta Nath - Engineering Portfolio Scripts
- * Handles navigation scrollspy, mobile drawer, and copy functionality.
+ * Jayanta Nath — Editorial Portfolio Scripts
+ * Lightweight scroll progress, reveal animations, navigation scrollspy,
+ * mobile drawer, and clipboard copy functionality.
  */
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('js-reveal');
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initScrollSpy();
+  initScrollProgressAndHeader();
+  initScrollReveals();
   initCopyButtons();
 });
 
@@ -18,21 +27,28 @@ function initMobileMenu() {
 
   if (!toggleBtn || !mobileNav) return;
 
+  const closeMenu = () => {
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    mobileNav.classList.remove('open');
+    mobileNav.setAttribute('aria-hidden', 'true');
+  };
+
   toggleBtn.addEventListener('click', () => {
     const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-    toggleBtn.setAttribute('aria-expanded', !isExpanded);
+    toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
     mobileNav.classList.toggle('open');
     mobileNav.setAttribute('aria-hidden', isExpanded ? 'true' : 'false');
   });
 
-  // Close mobile menu when clicking a link
-  const links = mobileNav.querySelectorAll('.mobile-nav-link');
-  links.forEach(link => {
-    link.addEventListener('click', () => {
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      mobileNav.classList.remove('open');
-      mobileNav.setAttribute('aria-hidden', 'true');
-    });
+  mobileNav.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+      closeMenu();
+      toggleBtn.focus();
+    }
   });
 }
 
@@ -43,30 +59,94 @@ function initScrollSpy() {
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
 
-  if (!sections.length || !navLinks.length) return;
+  if (!sections.length || !navLinks.length || !('IntersectionObserver' in window)) return;
 
-  const observerOptions = {
-    root: null,
-    rootMargin: '-20% 0px -60% 0px',
-    threshold: 0
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    },
+    {
+      root: null,
+      rootMargin: '-22% 0px -60% 0px',
+      threshold: 0
+    }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+}
+
+/**
+ * Scroll Progress Hairline & Sticky Header Elevation
+ */
+function initScrollProgressAndHeader() {
+  const progressBar = document.getElementById('scroll-progress');
+  const header = document.getElementById('site-header');
+  let ticking = false;
+
+  const update = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    if (header) {
+      header.classList.toggle('scrolled', scrollTop > 16);
+    }
+    ticking = false;
   };
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach(link => {
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
-        });
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
       }
-    });
-  }, observerOptions);
+    },
+    { passive: true }
+  );
 
-  sections.forEach(section => observer.observe(section));
+  update();
+}
+
+/**
+ * Calm Editorial Scroll Reveals (Respects Reduced Motion)
+ */
+function initScrollReveals() {
+  const revealNodes = document.querySelectorAll('[data-reveal]');
+  if (!revealNodes.length) return;
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealNodes.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      root: null,
+      rootMargin: '0px 0px -8% 0px',
+      threshold: 0.08
+    }
+  );
+
+  revealNodes.forEach((el) => observer.observe(el));
 }
 
 /**
@@ -75,7 +155,7 @@ function initScrollSpy() {
 function initCopyButtons() {
   const copyButtons = document.querySelectorAll('.copy-btn');
 
-  copyButtons.forEach(btn => {
+  copyButtons.forEach((btn) => {
     btn.addEventListener('click', async () => {
       const textToCopy = btn.getAttribute('data-copy');
       const textSpan = btn.querySelector('.copy-text') || btn;
@@ -87,7 +167,6 @@ function initCopyButtons() {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(textToCopy);
         } else {
-          // Fallback for older browsers
           const textarea = document.createElement('textarea');
           textarea.value = textToCopy;
           textarea.style.position = 'fixed';
