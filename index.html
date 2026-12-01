@@ -26,24 +26,6 @@
   <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main engineering content</a>
 
-  <!-- Top Telemetry Status Ticker -->
-  <aside class="status-ribbon" aria-label="System status telemetry">
-    <div class="ribbon-inner container">
-      <div class="status-node">
-        <span class="pulsing-led" aria-hidden="true"></span>
-        <span class="status-label">STATUS:</span>
-        <span class="status-val">FIRST-YEAR B.TECH (CSE AI &amp; ML) // SEMESTER 01 PORTFOLIO</span>
-      </div>
-      <div class="telemetry-readout">
-        <span class="tele-item"><span class="lbl">CAMPUS:</span> NST PUNE</span>
-        <span class="tele-separator" aria-hidden="true">//</span>
-        <span class="tele-item"><span class="lbl">FOCUS:</span> VEHICLE SOFTWARE &amp; PERFORMANCE</span>
-        <span class="tele-separator" aria-hidden="true">//</span>
-        <span class="tele-item"><span class="lbl">SYS:</span> PYTHON / MACOS / GIT</span>
-      </div>
-    </div>
-  </aside>
-
   <!-- Primary Navigation -->
   <header class="site-header" id="site-header">
     <div class="nav-container container">
@@ -68,22 +50,12 @@
         </ul>
       </nav>
 
-      <!-- Utility Actions -->
-      <div class="nav-actions">
-        <button id="audit-toggle-btn" class="btn btn-secondary btn-compact" aria-label="Open Pre-Submission Checklist" aria-expanded="false" aria-controls="audit-drawer">
-          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 11l3 3L22 4"></path>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-          </svg>
-          <span class="btn-text">Audit Checklist</span>
-          <span class="badge badge-warning" id="audit-pending-count">1</span>
-        </button>
-        <button id="mobile-menu-btn" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
-          <span class="hamburger-box">
-            <span class="hamburger-inner"></span>
-          </span>
-        </button>
-      </div>
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="hamburger-box">
+          <span class="hamburger-inner"></span>
+        </span>
+      </button>
     </div>
 
     <!-- Mobile Drawer Navigation -->
@@ -110,11 +82,6 @@
     <section id="hero" class="hero-section" aria-label="Introduction and Overview">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="spec-tag">
-            <span class="tag-accent" aria-hidden="true"></span>
-            <span class="tag-label">SPEC // UNDERGRADUATE PORTFOLIO // SEMESTER 01</span>
-          </div>
-          
           <h1 class="hero-title">
             Engineering Code for <br>
             <span class="text-highlight">Automotive Systems</span> &amp; Computing.
@@ -435,19 +402,6 @@
           </div>
 
         </div>
-
-        <div class="skill-disclosure-note card-panel">
-          <div class="disclosure-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-          </div>
-          <div class="disclosure-text">
-            <strong>Engineering Integrity Note:</strong> The skills documented above represent verified competencies acquired through formal first-semester coursework at NST Pune. While I actively study advanced automotive protocols (CAN bus, AUTOSAR) and machine learning theory in self-directed sessions, they are intentionally excluded from active claims until supported by completed project repositories.
-          </div>
-        </div>
       </div>
     </section>
 
@@ -462,24 +416,6 @@
             <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="link-inline">@JayantaNath24</a>.
           </p>
           <div class="section-rule" aria-hidden="true"></div>
-        </div>
-
-        <!-- Academic Verification Banner -->
-        <div class="callout-box info-callout" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399;">
-          <div class="callout-icon" aria-hidden="true" style="color: #34d399;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-              <polyline points="22 4 12 14.01 9 11.01"></polyline>
-            </svg>
-          </div>
-          <div class="callout-content">
-            <h4 class="callout-title" style="color: #6ee7b7;">10 Verified Coursework Contributions (R10-T051 to R10-T060)</h4>
-            <p style="color: #a7f3d0; font-size: 0.9rem; line-height: 1.5; margin-top: 0.25rem;">
-              All 10 tasks have been implemented, tested with self-tests, and submitted via pull requests to the official S&amp;AI repository 
-              (<code>S-AI-Projects/free-programming-books</code>) from personal student branches on 
-              <code>JayantaNath24/free-programming-books</code>.
-            </p>
-          </div>
         </div>
 
         <div class="contributions-list">
@@ -1361,91 +1297,6 @@
     </section>
 
   </main>
-
-  <!-- Pre-Submission Verification Drawer (For Jayanta) -->
-  <aside id="audit-drawer" class="audit-drawer" aria-label="Pre-Submission Verification Checklist" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="drawer-header-left">
-        <span class="indicator-led amber" aria-hidden="true"></span>
-        <h2 class="drawer-title">Pre-Submission Verification Checklist</h2>
-      </div>
-      <button id="close-audit-btn" class="drawer-close" aria-label="Close verification drawer">&times;</button>
-    </div>
-    
-    <div class="drawer-body">
-      <p class="drawer-instructions">
-        Before submitting your end-of-first-semester portfolio for final evaluation, complete the following items. These entries require specific URLs, task IDs, or dates that must come from your personal course records:
-      </p>
-
-      <ul class="audit-checklist" id="audit-checklist-items">
-
-        <li class="audit-item" style="border-left: 2px solid var(--accent-green); opacity: 0.65;">
-          <label class="audit-checkbox-label">
-            <input type="checkbox" class="audit-checkbox" data-target="sai-prs" checked>
-            <span class="custom-check" aria-hidden="true"></span>
-            <div class="audit-text">
-              <strong>✅ S&amp;AI Contributions (R10-T051 to R10-T060):</strong> All 10 tasks verified with real PR links (#71–#80) and branch links from your fork. No action needed.
-            </div>
-          </label>
-        </li>
-
-        <li class="audit-item" style="border-left: 2px solid var(--accent-green); opacity: 0.65;">
-          <label class="audit-checkbox-label">
-            <input type="checkbox" class="audit-checkbox" data-target="proj-porsche" checked>
-            <span class="custom-check" aria-hidden="true"></span>
-            <div class="audit-text">
-              <strong>✅ Porsche 911 Library:</strong> Card removed — repository not yet uploaded. Re-add the card when the repo is ready.
-            </div>
-          </label>
-        </li>
-
-        <li class="audit-item" style="border-left: 2px solid var(--accent-green); opacity: 0.65;">
-          <label class="audit-checkbox-label">
-            <input type="checkbox" class="audit-checkbox" data-target="proj-python" checked>
-            <span class="custom-check" aria-hidden="true"></span>
-            <div class="audit-text">
-              <strong>✅ Python Assignment Suite:</strong> Linked to S-AI-Projects/TheAlgorithms-Python per verified repository.
-            </div>
-          </label>
-        </li>
-
-        <li class="audit-item" style="border-left: 2px solid var(--accent-green); opacity: 0.65;">
-          <label class="audit-checkbox-label">
-            <input type="checkbox" class="audit-checkbox" data-target="art-award" checked>
-            <span class="custom-check" aria-hidden="true"></span>
-            <div class="audit-text">
-              <strong>✅ District Art Competition:</strong> Action note removed. Certificate not currently available — no link implied.
-            </div>
-          </label>
-        </li>
-
-        <li class="audit-item" style="border-left: 2px solid var(--accent-green); opacity: 0.65;">
-          <label class="audit-checkbox-label">
-            <input type="checkbox" class="audit-checkbox" data-target="grad-year" checked>
-            <span class="custom-check" aria-hidden="true"></span>
-            <div class="audit-text">
-              <strong>✅ Expected Graduation Year:</strong> Set to 2030 in the Education card.
-            </div>
-          </label>
-        </li>
-
-        <li class="audit-item">
-          <label class="audit-checkbox-label">
-            <input type="checkbox" class="audit-checkbox" data-target="live-demo">
-            <span class="custom-check" aria-hidden="true"></span>
-            <div class="audit-text">
-              <strong>Live Demo URL (Tokenizer / Ignite AI):</strong> If either project has a deployed URL (Vercel, GitHub Pages, etc.), add it to the Projects section buttons.
-            </div>
-          </label>
-        </li>
-
-      </ul>
-      
-      <div class="drawer-tip-box">
-        <strong>Tip:</strong> You can edit these directly in <code>index.html</code>. Once edited, this site is 100% self-contained and ready to deploy to GitHub Pages with zero build dependencies!
-      </div>
-    </div>
-  </aside>
 
   <!-- Site Footer -->
   <footer class="site-footer">

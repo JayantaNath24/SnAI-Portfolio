@@ -1,12 +1,11 @@
 /**
  * Jayanta Nath - Engineering Portfolio Scripts
- * Handles navigation scrollspy, mobile drawer, audit checklist, and copy functionality.
+ * Handles navigation scrollspy, mobile drawer, and copy functionality.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initScrollSpy();
-  initAuditDrawer();
   initCopyButtons();
 });
 
@@ -68,90 +67,6 @@ function initScrollSpy() {
   }, observerOptions);
 
   sections.forEach(section => observer.observe(section));
-}
-
-/**
- * Pre-Submission Verification Drawer & Interactive Checklist
- */
-function initAuditDrawer() {
-  const toggleBtn = document.getElementById('audit-toggle-btn');
-  const closeBtn = document.getElementById('close-audit-btn');
-  const drawer = document.getElementById('audit-drawer');
-  const badge = document.getElementById('audit-pending-count');
-  const checkboxes = document.querySelectorAll('.audit-checkbox');
-
-  if (!drawer || !toggleBtn) return;
-
-  // Toggle drawer open/close
-  toggleBtn.addEventListener('click', () => {
-    const isOpen = drawer.classList.contains('open');
-    drawer.classList.toggle('open');
-    drawer.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
-    toggleBtn.setAttribute('aria-expanded', !isOpen);
-  });
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => {
-      drawer.classList.remove('open');
-      drawer.setAttribute('aria-hidden', 'true');
-      toggleBtn.setAttribute('aria-expanded', 'false');
-    });
-  }
-
-  // Close with Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer.classList.contains('open')) {
-      drawer.classList.remove('open');
-      drawer.setAttribute('aria-hidden', 'true');
-      toggleBtn.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  // Load saved checklist state from localStorage
-  function updatePendingCount() {
-    let checkedCount = 0;
-    checkboxes.forEach((cb) => {
-      const parent = cb.closest('.audit-item');
-      if (cb.checked) {
-        checkedCount++;
-        if (parent) parent.classList.add('completed');
-      } else {
-        if (parent) parent.classList.remove('completed');
-      }
-    });
-
-    const pending = checkboxes.length - checkedCount;
-    if (badge) {
-      badge.textContent = pending;
-      if (pending === 0) {
-        badge.className = 'badge badge-accent';
-        badge.textContent = 'Ready ✓';
-      } else {
-        badge.className = 'badge badge-warning';
-        badge.textContent = pending;
-      }
-    }
-  }
-
-  // Restore state
-  try {
-    const savedState = JSON.parse(localStorage.getItem('jayanta_portfolio_audit') || '{}');
-    checkboxes.forEach((cb, index) => {
-      const key = cb.dataset.target || `item_${index}`;
-      if (savedState[key]) {
-        cb.checked = true;
-      }
-      cb.addEventListener('change', () => {
-        savedState[key] = cb.checked;
-        localStorage.setItem('jayanta_portfolio_audit', JSON.stringify(savedState));
-        updatePendingCount();
-      });
-    });
-  } catch (err) {
-    console.warn('LocalStorage unavailable for checklist state:', err);
-  }
-
-  updatePendingCount();
 }
 
 /**
