@@ -118,97 +118,90 @@
           </div>
         </div>
 
-        <!-- Portrait & Scroll-Revealed Interactive Orbit Stage -->
+        <!-- Portrait & Circular Orbit Stage -->
         <div class="hero-portrait-stage hero-animate" id="hero-portrait-stage" style="--stagger: 4;">
-          <!-- Subtle curved connector arcs inspired by editorial framing -->
-          <svg class="hero-connector-arcs" viewBox="0 0 920 460" fill="none" aria-hidden="true">
-            <path d="M90 120 C 170 280, 320 330, 460 330 C 600 330, 750 280, 830 120" stroke="currentColor"
-              stroke-width="1" />
-            <ellipse cx="460" cy="245" rx="285" ry="155" stroke="currentColor" stroke-width="1"
-              stroke-dasharray="4 6" />
+          <!-- Subtle circular orbit guide -->
+          <svg class="hero-connector-arcs" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+            <circle cx="320" cy="320" r="245" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
           </svg>
 
           <!-- Centered Framed Portrait -->
-          <figure class="hero-portrait-frame">
+          <figure class="hero-portrait-frame" id="hero-portrait-frame">
             <img src="assets/jayanta-portrait.jpg"
               alt="Portrait of Jayanta Nath, first-year B.Tech CSE (AI and ML) student" class="hero-portrait-img"
               width="768" height="1024">
             <figcaption class="sr-only">Jayanta Nath</figcaption>
           </figure>
 
-          <!-- Initial Scroll Prompt (fades out after first scroll) -->
-          <button type="button" class="hero-scroll-cue" id="hero-scroll-cue"
-            aria-label="Reveal portfolio highlight cards">
-            <span class="cue-dot" aria-hidden="true"></span>
-            <span>Scroll or click to explore highlights</span>
-          </button>
-
-          <!-- Orbiting / Floating Interactive Highlight Boxes (appear after first scroll) -->
+          <!-- Circularly Orbiting Interactive Highlight Boxes -->
           <div class="hero-orbit-boxes" id="hero-orbit-boxes" aria-label="Portfolio Highlights">
-            <button type="button" class="hero-orbit-box box-tl" data-box-id="academics" style="--box-delay: 0ms;">
+            <button type="button" class="hero-orbit-box" data-box-id="academics" data-orbit-index="0"
+              aria-expanded="false" aria-controls="hero-box-popover">
               <span class="box-kicker">01 / ACADEMICS</span>
               <span class="box-title">AI &amp; ML Studies</span>
               <span class="box-sub">B.Tech CSE &middot; NST Pune</span>
             </button>
 
-            <button type="button" class="hero-orbit-box box-bl" data-box-id="opensource" style="--box-delay: 90ms;">
+            <button type="button" class="hero-orbit-box" data-box-id="opensource" data-orbit-index="1"
+              aria-expanded="false" aria-controls="hero-box-popover">
               <span class="box-kicker">02 / COURSEWORK</span>
               <span class="box-title">S&amp;AI Open-Source</span>
               <span class="box-sub">10 Pull Requests &middot; R10-T051&ndash;T060</span>
             </button>
 
-            <button type="button" class="hero-orbit-box box-tr" data-box-id="projects" style="--box-delay: 140ms;">
+            <button type="button" class="hero-orbit-box" data-box-id="projects" data-orbit-index="2"
+              aria-expanded="false" aria-controls="hero-box-popover">
               <span class="box-kicker">03 / BUILDS</span>
               <span class="box-title">Technical Projects</span>
               <span class="box-sub">Tokenizer &middot; Ignite AI &middot; Python</span>
             </button>
 
-            <button type="button" class="hero-orbit-box box-mr" data-box-id="automotive" style="--box-delay: 200ms;">
+            <button type="button" class="hero-orbit-box" data-box-id="automotive" data-orbit-index="3"
+              aria-expanded="false" aria-controls="hero-box-popover">
               <span class="box-kicker">04 / INTERESTS</span>
               <span class="box-title">Automotive &amp; Motorsport</span>
               <span class="box-sub">Vehicle Tech &amp; Mechanics</span>
             </button>
 
-            <button type="button" class="hero-orbit-box box-br" data-box-id="creative" style="--box-delay: 260ms;">
+            <button type="button" class="hero-orbit-box" data-box-id="creative" data-orbit-index="4"
+              aria-expanded="false" aria-controls="hero-box-popover">
               <span class="box-kicker">05 / BEYOND CODE</span>
               <span class="box-title">Creative &amp; MUN Honors</span>
               <span class="box-sub">Reels &middot; Art &middot; Diplomacy</span>
             </button>
           </div>
+
+          <!-- Compact Contextual Pop-Up Panel (beside selected box, no page dimming) -->
+          <div id="hero-box-popover" class="hero-popover" role="dialog" aria-modal="false"
+            aria-labelledby="hero-popover-title" hidden>
+            <div class="hero-popover-header">
+              <span class="kicker-label accent-kicker" id="hero-popover-kicker">01 / ACADEMICS</span>
+              <button type="button" class="hero-popover-close" id="hero-popover-close"
+                aria-label="Close highlight details">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <h2 class="hero-popover-title" id="hero-popover-title">AI &amp; ML Studies</h2>
+            <p class="hero-popover-desc" id="hero-popover-desc"></p>
+            <ul class="clean-bullet-list hero-popover-list" id="hero-popover-list"></ul>
+            <div class="hero-popover-actions">
+              <a href="#about" class="btn btn-primary btn-compact btn-pill" id="hero-popover-link">
+                <span id="hero-popover-link-text">Explore Section</span>
+                <svg class="icon arrow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.75" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-
-    <!-- Pop-up Modal Window for Hero Highlight Boxes -->
-    <div id="hero-box-modal" class="hero-modal" role="dialog" aria-modal="true" aria-labelledby="hero-modal-title" hidden>
-      <div class="hero-modal-backdrop" id="hero-modal-backdrop"></div>
-      <div class="hero-modal-panel" role="document">
-        <div class="hero-modal-header">
-          <span class="kicker-label accent-kicker" id="hero-modal-kicker">01 / ACADEMICS</span>
-          <button type="button" class="hero-modal-close" id="hero-modal-close" aria-label="Close highlight details">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-              aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-        <h2 class="hero-modal-title" id="hero-modal-title">AI &amp; ML Studies</h2>
-        <p class="hero-modal-desc" id="hero-modal-desc"></p>
-        <ul class="clean-bullet-list hero-modal-list" id="hero-modal-list"></ul>
-        <div class="hero-modal-actions">
-          <a href="#about" class="btn btn-primary btn-pill" id="hero-modal-link">
-            <span id="hero-modal-link-text">Explore Section</span>
-            <svg class="icon arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="1.75" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-          <button type="button" class="btn btn-secondary btn-pill" id="hero-modal-dismiss">Close</button>
-        </div>
-      </div>
-    </div>
 
     <!-- Section 1: About Me -->
     <section id="about" class="section-container bg-surface-alt" aria-labelledby="about-heading">

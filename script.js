@@ -21,45 +21,25 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * Hero Portrait Orbit Boxes & Pop-Up Modal
- * - Reveals orbiting highlight boxes after the first scroll (or immediately for reduced motion)
- * - Opens an accessible pop-up window when any box is clicked
+ * Hero Portrait Circular Orbit & Contextual Pop-Up Panel
+ * - Arranges the 5 highlight boxes in a circular orbit around the centered portrait
+ * - Animates smoothly along the orbit (pauses on hover, keyboard focus, or open pop-up)
+ * - Opens a compact pop-up panel beside the selected box without dimming the page
  */
 function initHeroHighlightOrbit() {
   const stage = document.getElementById('hero-portrait-stage');
-  const scrollCue = document.getElementById('hero-scroll-cue');
-  const modal = document.getElementById('hero-box-modal');
-  const modalBackdrop = document.getElementById('hero-modal-backdrop');
-  const modalClose = document.getElementById('hero-modal-close');
-  const modalDismiss = document.getElementById('hero-modal-dismiss');
-  const modalKicker = document.getElementById('hero-modal-kicker');
-  const modalTitle = document.getElementById('hero-modal-title');
-  const modalDesc = document.getElementById('hero-modal-desc');
-  const modalList = document.getElementById('hero-modal-list');
-  const modalLink = document.getElementById('hero-modal-link');
-  const modalLinkText = document.getElementById('hero-modal-link-text');
+  const portraitFrame = document.getElementById('hero-portrait-frame');
+  const boxes = Array.from(document.querySelectorAll('.hero-orbit-box'));
+  const popover = document.getElementById('hero-box-popover');
+  const popClose = document.getElementById('hero-popover-close');
+  const popKicker = document.getElementById('hero-popover-kicker');
+  const popTitle = document.getElementById('hero-popover-title');
+  const popDesc = document.getElementById('hero-popover-desc');
+  const popList = document.getElementById('hero-popover-list');
+  const popLink = document.getElementById('hero-popover-link');
+  const popLinkText = document.getElementById('hero-popover-link-text');
 
-  if (!stage) return;
-
-  const revealOrbit = () => {
-    stage.classList.add('is-orbit-revealed');
-  };
-
-  if (prefersReducedMotion || window.scrollY > 18) {
-    revealOrbit();
-  } else {
-    const onFirstScroll = () => {
-      if (window.scrollY > 18) {
-        revealOrbit();
-        window.removeEventListener('scroll', onFirstScroll);
-      }
-    };
-    window.addEventListener('scroll', onFirstScroll, { passive: true });
-  }
-
-  if (scrollCue) {
-    scrollCue.addEventListener('click', revealOrbit);
-  }
+  if (!stage || !boxes.length) return;
 
   const boxData = {
     academics: {
@@ -124,64 +104,213 @@ function initHeroHighlightOrbit() {
     }
   };
 
-  if (!modal) return;
+  const total = boxes.length;
+  const stepDeg = 360 / total;
+  const ORBIT_SPEED_DEG_PER_FRAME = 0.14;
+  let orbitAngle = -108;
+  let isHovered = false;
+  let isFocused = false;
+  let activeBox = null;
+  let lastTime = null;
 
-  let lastTrigger = null;
+  const isDesktopOrbit = () => window.innerWidth > 960;
 
-  const closeModal = () => {
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    if (lastTrigger && typeof lastTrigger.focus === 'function') {
-      lastTrigger.focus();
+  const layoutOrbit = () => {
+    if (!isDesktopOrbit()) {
+      boxes.forEach((box) => {
+        box.style.removeProperty('--orbit-x');
+        box.style.removeProperty('--orbit-y');
+      });
+      return;
     }
-    lastTrigger = null;
+
+    const radius = Math.min(265, Math.max(215, stage.clientWidth * 0.27));
+    boxes.forEach((box, idx) => {
+      const deg = orbitAngle + idx * stepDeg;
+      const rad = (deg * Math.PI) / 180;
+      const x = Math.cos(rad) * radius;
+      const y = Math.sin(rad) * radius;
+      box.style.setProperty('--orbit-x', `${x.toFixed(2)}px`);
+      box.style.setProperty('--orbit-y', `${y.toFixed(2)}px`);
+    });
   };
 
-  const openModal = (boxId, triggerEl) => {
+  const tick = (now) => {
+    if (lastTime === null) lastTime = now;
+    const dtFrames = Math.min(3, (now - lastTime) / (1000 / 60));
+    lastTime = now;
+
+    if (!prefersReducedMotion && isDesktopOrbit() && !isHovered && !isFocused && !activeBox) {
+      orbitAngle = (orbitAngle + ORBIT_SPEED_DEG_PER_FRAME * dtFrames) % 360;
+      layoutOrbit();
+    }
+
+    window.requestAnimationFrame(tick);
+  };
+
+  const positionPopover = (boxEl) => {
+    if (!popover || !boxEl) return;
+
+    if (!isDesktopOrbit()) {
+      popover.style.left = '';
+      popover.style.top = '';
+      return;
+    }
+
+    const stageRect = stage.getBoundingClientRect();
+    const boxRect = boxEl.getBoundingClientRect();
+    const portraitRect = portraitFrame ? portraitFrame.getBoundingClientRect() : null;
+    const popW = popover.offsetWidth || 285;
+    const popH = popover.offsetHeight || 260;
+    const gap = 14;
+    const margin = 16;
+
+    const stageCenterX = stageRect.left + stageRect.width / 2;
+    const boxCenterX = boxRect.left + boxRect.width / 2;
+    const placeLeft = boxCenterX < stageCenterX;
+
+    let absLeft = placeLeft
+      ? boxRect.left - popW - gap
+      : boxRect.right + gap;
+
+    // If outer side overflows viewport, place above or below the box away from portrait
+    let absTop = boxRect.top + boxRect.height / 2 - popH / 2;
+
+    if (absLeft < margin || absLeft + popW > window.innerWidth - margin) {
+      absLeft = boxCenterX - popW / 2;
+      const boxAboveCenter = (boxRect.top + boxRect.height / 2) < (stageRect.top + stageRect.height / 2);
+      absTop = boxAboveCenter
+        ? boxRect.top - popH - gap
+        : boxRect.bottom + gap;
+    }
+
+    // Clamp horizontally & vertically inside viewport
+    absLeft = Math.max(margin, Math.min(window.innerWidth - popW - margin, absLeft));
+    absTop = Math.max(margin, Math.min(window.innerHeight - popH - margin, absTop));
+
+    // Ensure popover never covers the central portrait
+    if (portraitRect) {
+      const overlapsPortrait =
+        absLeft < portraitRect.right + 8 &&
+        absLeft + popW > portraitRect.left - 8 &&
+        absTop < portraitRect.bottom + 8 &&
+        absTop + popH > portraitRect.top - 8;
+
+      if (overlapsPortrait) {
+        if (placeLeft) {
+          absLeft = Math.max(margin, portraitRect.left - popW - gap);
+        } else {
+          absLeft = Math.min(window.innerWidth - popW - margin, portraitRect.right + gap);
+        }
+      }
+    }
+
+    popover.style.left = `${(absLeft - stageRect.left).toFixed(1)}px`;
+    popover.style.top = `${(absTop - stageRect.top).toFixed(1)}px`;
+  };
+
+  const closePopover = (restoreFocus = false) => {
+    if (!popover) return;
+    const prevBox = activeBox;
+    popover.hidden = true;
+    boxes.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    activeBox = null;
+    lastTime = null;
+    if (restoreFocus && prevBox && typeof prevBox.focus === 'function') {
+      prevBox.focus();
+    }
+  };
+
+  const openPopover = (boxEl) => {
+    if (!popover || !boxEl) return;
+    const boxId = boxEl.getAttribute('data-box-id');
     const info = boxData[boxId];
     if (!info) return;
 
-    lastTrigger = triggerEl;
-    modalKicker.textContent = info.kicker;
-    modalTitle.textContent = info.title;
-    modalDesc.textContent = info.desc;
-    modalList.innerHTML = '';
+    if (activeBox === boxEl && !popover.hidden) {
+      closePopover(false);
+      return;
+    }
+
+    boxes.forEach((b) => b.setAttribute('aria-expanded', b === boxEl ? 'true' : 'false'));
+    activeBox = boxEl;
+
+    popKicker.textContent = info.kicker;
+    popTitle.textContent = info.title;
+    popDesc.textContent = info.desc;
+    popList.innerHTML = '';
     info.bullets.forEach((item) => {
       const li = document.createElement('li');
       li.textContent = item;
-      modalList.appendChild(li);
+      popList.appendChild(li);
     });
-    modalLink.setAttribute('href', info.href);
-    modalLinkText.textContent = info.linkText;
+    popLink.setAttribute('href', info.href);
+    popLinkText.textContent = info.linkText;
 
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    if (modalClose) modalClose.focus();
+    popover.hidden = false;
+    positionPopover(boxEl);
+
+    if (!isDesktopOrbit() && !prefersReducedMotion) {
+      popover.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   };
 
-  document.querySelectorAll('.hero-orbit-box').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      revealOrbit();
-      openModal(btn.getAttribute('data-box-id'), btn);
+  boxes.forEach((box) => {
+    box.addEventListener('mouseenter', () => {
+      isHovered = true;
+    });
+    box.addEventListener('mouseleave', () => {
+      isHovered = false;
+      lastTime = null;
+    });
+    box.addEventListener('focusin', () => {
+      isFocused = true;
+    });
+    box.addEventListener('focusout', () => {
+      isFocused = false;
+      lastTime = null;
+    });
+    box.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openPopover(box);
     });
   });
 
-  if (modalClose) modalClose.addEventListener('click', closeModal);
-  if (modalDismiss) modalDismiss.addEventListener('click', closeModal);
-  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
-  if (modalLink) {
-    modalLink.addEventListener('click', () => {
-      modal.hidden = true;
-      document.body.style.overflow = '';
-      lastTrigger = null;
-    });
+  if (popClose) {
+    popClose.addEventListener('click', () => closePopover(true));
   }
 
+  if (popLink) {
+    popLink.addEventListener('click', () => closePopover(false));
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!popover || popover.hidden) return;
+    if (popover.contains(e.target) || e.target.closest('.hero-orbit-box')) return;
+    closePopover(false);
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) {
-      closeModal();
+    if (e.key === 'Escape' && popover && !popover.hidden) {
+      closePopover(true);
     }
   });
+
+  window.addEventListener(
+    'resize',
+    () => {
+      layoutOrbit();
+      if (activeBox && popover && !popover.hidden) {
+        positionPopover(activeBox);
+      }
+    },
+    { passive: true }
+  );
+
+  layoutOrbit();
+  if (!prefersReducedMotion) {
+    window.requestAnimationFrame(tick);
+  }
 }
 
 /**
