@@ -441,6 +441,27 @@
           <div class="section-rule" aria-hidden="true"></div>
         </div>
 
+        <div class="orbit-meta-bar" data-reveal>
+          <span class="orbit-count-indicator" id="orbit-count-indicator" aria-live="polite">
+            <span id="orbit-current-index">01</span> / <span id="orbit-total-count">10</span> PULL REQUESTS
+          </span>
+          <div class="orbit-controls">
+            <span class="orbit-scroll-hint">Scroll over cards to rotate</span>
+            <div class="orbit-nav-btns" role="group" aria-label="Navigate pull request orbit">
+              <button type="button" class="orbit-nav-btn" id="orbit-prev-btn" aria-label="Previous pull request">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="orbit-nav-btn" id="orbit-next-btn" aria-label="Next pull request">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="orbit-stage" data-reveal role="region" aria-label="3D Orbit of S&amp;AI Open-Source Pull Requests">
           <div class="orbit-offset">
             <div class="orbit-ring">

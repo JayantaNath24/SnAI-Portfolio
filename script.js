@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollSpy();
   initScrollProgressAndHeader();
   initScrollReveals();
-  initOrbitAccessibility();
+  initInteractiveOrbit();
   initCopyButtons();
 });
 
@@ -151,55 +151,158 @@ function initScrollReveals() {
 }
 
 /**
- * 3D Orbit Keyboard Accessibility
- * Keeps continuous linear rotation uninterrupted for visual browsing,
- * while bringing any keyboard-focused card cleanly to the front.
+ * Scroll-Driven 3D Circular Orbit & Keyboard Accessibility
+ * Updates PR total from actual DOM cards, responds smoothly to scroll/swipe
+ * over the card stage, and aligns any keyboard-focused card to the front.
  */
-function initOrbitAccessibility() {
+function initInteractiveOrbit() {
   const stage = document.querySelector('.orbit-stage');
-  const offset = document.querySelector('.orbit-offset');
   const ring = document.querySelector('.orbit-ring');
+  const currentEl = document.getElementById('orbit-current-index');
+  const totalEl = document.getElementById('orbit-total-count');
+  const prevBtn = document.getElementById('orbit-prev-btn');
+  const nextBtn = document.getElementById('orbit-next-btn');
 
-  if (!stage || !offset || !ring || prefersReducedMotion) return;
+  if (!stage || !ring) return;
 
-  let usingKeyboard = false;
+  const cards = Array.from(ring.querySelectorAll('.orbit-card'));
+  const total = cards.length;
+  if (!total) return;
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' || e.key.startsWith('Arrow')) {
-      usingKeyboard = true;
+  const pad2 = (n) => String(n).padStart(2, '0');
+  if (totalEl) totalEl.textContent = String(total);
+
+  if (prefersReducedMotion) return;
+
+  const stepDeg = 360 / total;
+  const maxAngle = 0;
+  const minAngle = -((total - 1) * stepDeg);
+
+  let currentAngle = 0;
+  let targetAngle = 0;
+  let rafId = null;
+
+  const clampAngle = (deg) => Math.max(minAngle, Math.min(maxAngle, deg));
+
+  const updateIndicator = (angle) => {
+    const activeIndex = Math.min(
+      total - 1,
+      Math.max(0, Math.round(-angle / stepDeg))
+    );
+    if (currentEl) {
+      currentEl.textContent = pad2(activeIndex + 1);
     }
-  });
-
-  document.addEventListener('pointerdown', () => {
-    usingKeyboard = false;
-  });
-
-  const getRingAngleDeg = () => {
-    const transform = window.getComputedStyle(ring).transform;
-    if (!transform || transform === 'none' || typeof DOMMatrix === 'undefined') {
-      return 0;
-    }
-    const matrix = new DOMMatrix(transform);
-    return (Math.atan2(matrix.m13, matrix.m11) * 180) / Math.PI;
+    if (prevBtn) prevBtn.disabled = activeIndex === 0;
+    if (nextBtn) nextBtn.disabled = activeIndex === total - 1;
   };
 
+  const render = () => {
+    const diff = targetAngle - currentAngle;
+    if (Math.abs(diff) < 0.05) {
+      currentAngle = targetAngle;
+      rafId = null;
+    } else {
+      currentAngle += diff * 0.14;
+      rafId = window.requestAnimationFrame(render);
+    }
+
+    ring.style.transform = `translateZ(calc(-1 * var(--orbit-radius))) rotateY(${currentAngle}deg)`;
+    updateIndicator(currentAngle);
+  };
+
+  const animateTo = (nextAngle) => {
+    targetAngle = clampAngle(nextAngle);
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(render);
+    }
+  };
+
+  // Smooth wheel / trackpad scroll over the orbit card area
+  stage.addEventListener(
+    'wheel',
+    (e) => {
+      const primaryDelta =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(primaryDelta) < 0.5) return;
+
+      const atStart = targetAngle >= maxAngle - 0.1 && primaryDelta < 0;
+      const atEnd = targetAngle <= minAngle + 0.1 && primaryDelta > 0;
+
+      // Release scroll back to the page once user reaches first or last card
+      if (Math.abs(e.deltaY) >= Math.abs(e.deltaX) && (atStart || atEnd)) {
+        return;
+      }
+
+      e.preventDefault();
+      const clampedDelta = Math.max(-90, Math.min(90, primaryDelta));
+      animateTo(targetAngle - clampedDelta * 0.24);
+    },
+    { passive: false }
+  );
+
+  // Horizontal touch swipe for touch devices
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchLastX = 0;
+  let isHorizontalSwipe = null;
+
+  stage.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchLastX = touchStartX;
+      isHorizontalSwipe = null;
+    },
+    { passive: true }
+  );
+
+  stage.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      const x = e.touches[0].clientX;
+      const y = e.touches[0].clientY;
+
+      if (isHorizontalSwipe === null) {
+        isHorizontalSwipe =
+          Math.abs(x - touchStartX) > Math.abs(y - touchStartY);
+      }
+      if (!isHorizontalSwipe) return;
+
+      e.preventDefault();
+      const dx = x - touchLastX;
+      touchLastX = x;
+      animateTo(targetAngle + dx * 0.32);
+    },
+    { passive: false }
+  );
+
+  // Previous / Next buttons
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const nearestIndex = Math.round(-targetAngle / stepDeg);
+      animateTo(-Math.max(0, nearestIndex - 1) * stepDeg);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const nearestIndex = Math.round(-targetAngle / stepDeg);
+      animateTo(-Math.min(total - 1, nearestIndex + 1) * stepDeg);
+    });
+  }
+
+  // Bring keyboard-focused card smoothly to the front
   stage.addEventListener('focusin', (e) => {
-    if (!usingKeyboard) return;
     const card = e.target.closest('.orbit-card');
     if (!card) return;
-
-    stage.classList.add('is-keyboard-focused');
     const index = Number(card.style.getPropertyValue('--card-index') || 0);
-    const currentAngle = getRingAngleDeg() + index * 36;
-    const normalized = ((((currentAngle % 360) + 540) % 360) - 180);
-    offset.style.transform = `rotateY(${-normalized}deg)`;
+    animateTo(-index * stepDeg);
   });
 
-  stage.addEventListener('focusout', (e) => {
-    if (e.relatedTarget && stage.contains(e.relatedTarget)) return;
-    stage.classList.remove('is-keyboard-focused');
-    offset.style.transform = '';
-  });
+  updateIndicator(0);
 }
 
 /**

@@ -878,15 +878,81 @@ body {
 }
 
 /* --- Section 03: S&AI Contributions 3D Circular Orbit --- */
+.orbit-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.orbit-count-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink-primary);
+}
+
+.orbit-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.orbit-scroll-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.orbit-nav-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.orbit-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-editorial),
+              border-color var(--dur-fast) var(--ease-editorial),
+              color var(--dur-fast) var(--ease-editorial);
+}
+
+.orbit-nav-btn:hover {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-canvas);
+}
+
+.orbit-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
 .orbit-stage {
-  --orbit-radius: 530px;
-  --orbit-card-w: 295px;
-  --orbit-height: 500px;
+  --orbit-radius: 610px;
+  --orbit-card-w: 340px;
+  --orbit-card-h: 465px;
+  --orbit-height: 555px;
 
   position: relative;
   width: 100%;
   height: var(--orbit-height);
-  perspective: 1700px;
+  perspective: 1850px;
   perspective-origin: 50% 50%;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
@@ -897,7 +963,6 @@ body {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 420ms var(--ease-editorial);
 }
 
 .orbit-ring {
@@ -905,21 +970,8 @@ body {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  animation: orbitSpin 56s linear infinite;
+  transform: translateZ(calc(-1 * var(--orbit-radius))) rotateY(0deg);
   will-change: transform;
-}
-
-.orbit-stage.is-keyboard-focused .orbit-ring {
-  animation-play-state: paused;
-}
-
-@keyframes orbitSpin {
-  from {
-    transform: translateZ(calc(-1 * var(--orbit-radius))) rotateY(0deg);
-  }
-  to {
-    transform: translateZ(calc(-1 * var(--orbit-radius))) rotateY(-360deg);
-  }
 }
 
 .orbit-card {
@@ -927,26 +979,35 @@ body {
   top: 50%;
   left: 50%;
   width: var(--orbit-card-w);
-  min-height: 400px;
+  height: var(--orbit-card-h);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  padding: 1.3rem 1.4rem;
+  padding: 1.45rem 1.55rem;
   box-shadow: 0 12px 32px rgba(22, 22, 20, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  transform: translate(-50%, -50%) rotateY(calc(var(--card-index) * 36deg)) translateZ(var(--orbit-radius));
+  gap: 0.9rem;
+  overflow-y: auto;
+  transform: translate(-50%, -50%) rotateY(calc(var(--card-index) * 36deg)) translateZ(var(--orbit-radius)) scale(1);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transition: border-color var(--dur-fast) var(--ease-editorial),
-              box-shadow var(--dur-fast) var(--ease-editorial);
+  transition: transform 380ms var(--ease-editorial),
+              border-color var(--dur-fast) var(--ease-editorial),
+              box-shadow 380ms var(--ease-editorial);
 }
 
-.orbit-card:hover,
-.orbit-card:focus-within {
+.orbit-card:hover {
+  z-index: 20;
   border-color: var(--border-strong);
-  box-shadow: 0 16px 40px rgba(22, 22, 20, 0.1);
+  box-shadow: 0 22px 48px rgba(22, 22, 20, 0.13);
+  transform: translate(-50%, -50%) rotateY(calc(var(--card-index) * 36deg)) translateZ(calc(var(--orbit-radius) + 26px)) scale(1.055);
+}
+
+.orbit-card:focus-within {
+  z-index: 15;
+  border-color: var(--border-accent);
+  box-shadow: 0 18px 42px rgba(22, 22, 20, 0.1);
 }
 
 .orbit-card .contrib-aside {
@@ -1421,10 +1482,11 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
   .orbit-stage {
-    --orbit-radius: 440px;
-    --orbit-card-w: 260px;
-    --orbit-height: 515px;
-    perspective: 1350px;
+    --orbit-radius: 510px;
+    --orbit-card-w: 300px;
+    --orbit-card-h: 475px;
+    --orbit-height: 560px;
+    perspective: 1500px;
   }
 }
 
@@ -1454,10 +1516,14 @@ body {
     grid-template-columns: 1fr;
   }
   .orbit-stage {
-    --orbit-radius: 390px;
-    --orbit-card-w: 240px;
-    --orbit-height: 525px;
-    perspective: 1100px;
+    --orbit-radius: 440px;
+    --orbit-card-w: 268px;
+    --orbit-card-h: 485px;
+    --orbit-height: 565px;
+    perspective: 1200px;
+  }
+  .orbit-scroll-hint {
+    display: none;
   }
 }
 
@@ -1477,6 +1543,9 @@ body {
     transform: none;
     transition: none;
   }
+  .orbit-controls {
+    display: none;
+  }
   .orbit-stage {
     height: auto;
     perspective: none;
@@ -1490,7 +1559,7 @@ body {
   }
   .orbit-ring {
     animation: none;
-    transform: none;
+    transform: none !important;
     height: auto;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1499,8 +1568,9 @@ body {
   .orbit-card {
     position: static;
     width: 100%;
-    min-height: 0;
-    transform: none;
+    height: auto;
+    min-height: 100%;
+    transform: none !important;
     backface-visibility: visible;
     -webkit-backface-visibility: visible;
     transition: none;
