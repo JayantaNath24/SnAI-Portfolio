@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollSpy();
   initScrollProgressAndHeader();
   initScrollReveals();
+  initOrbitAccessibility();
   initCopyButtons();
 });
 
@@ -147,6 +148,58 @@ function initScrollReveals() {
   );
 
   revealNodes.forEach((el) => observer.observe(el));
+}
+
+/**
+ * 3D Orbit Keyboard Accessibility
+ * Keeps continuous linear rotation uninterrupted for visual browsing,
+ * while bringing any keyboard-focused card cleanly to the front.
+ */
+function initOrbitAccessibility() {
+  const stage = document.querySelector('.orbit-stage');
+  const offset = document.querySelector('.orbit-offset');
+  const ring = document.querySelector('.orbit-ring');
+
+  if (!stage || !offset || !ring || prefersReducedMotion) return;
+
+  let usingKeyboard = false;
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' || e.key.startsWith('Arrow')) {
+      usingKeyboard = true;
+    }
+  });
+
+  document.addEventListener('pointerdown', () => {
+    usingKeyboard = false;
+  });
+
+  const getRingAngleDeg = () => {
+    const transform = window.getComputedStyle(ring).transform;
+    if (!transform || transform === 'none' || typeof DOMMatrix === 'undefined') {
+      return 0;
+    }
+    const matrix = new DOMMatrix(transform);
+    return (Math.atan2(matrix.m13, matrix.m11) * 180) / Math.PI;
+  };
+
+  stage.addEventListener('focusin', (e) => {
+    if (!usingKeyboard) return;
+    const card = e.target.closest('.orbit-card');
+    if (!card) return;
+
+    stage.classList.add('is-keyboard-focused');
+    const index = Number(card.style.getPropertyValue('--card-index') || 0);
+    const currentAngle = getRingAngleDeg() + index * 36;
+    const normalized = ((((currentAngle % 360) + 540) % 360) - 180);
+    offset.style.transform = `rotateY(${-normalized}deg)`;
+  });
+
+  stage.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && stage.contains(e.relatedTarget)) return;
+    stage.classList.remove('is-keyboard-focused');
+    offset.style.transform = '';
+  });
 }
 
 /**
