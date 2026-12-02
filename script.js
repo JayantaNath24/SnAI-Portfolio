@@ -196,187 +196,187 @@ function initInteractiveOrbit() {
     }
   };
 
-  const applyTransform = () => {
-    ring.style.transform = `translateZ(calc(-1 * var(--orbit-radius))) rotateY(${currentAngle}deg)`;
-    updateIndicator(currentAngle);
-  };
+    const applyTransform = () => {
+      ring.style.transform = `translateZ(calc(-1 * var(--orbit-radius))) rotateY(${currentAngle}deg)`;
+      updateIndicator(currentAngle);
+    };
 
-  const tick = (now) => {
-    if (lastTime === null) lastTime = now;
-    const dtFrames = Math.min(3, (now - lastTime) / (1000 / 60));
-    lastTime = now;
+        const tick = (now) => {
+          if (lastTime === null) lastTime = now;
+          const dtFrames = Math.min(3, (now - lastTime) / (1000 / 60));
+          lastTime = now;
 
-    if (isKeyboardFocused && keyboardTargetAngle !== null) {
-      const diff = keyboardTargetAngle - currentAngle;
-      if (Math.abs(diff) > 0.05) {
-        currentAngle += diff * 0.16;
-      } else {
-        currentAngle = keyboardTargetAngle;
-      }
-      applyTransform();
-    } else if (!isCardHovered) {
-      currentAngle -= ORBIT_SPEED_DEG_PER_FRAME * dtFrames;
-      if (Math.abs(scrollBoost) > 0.01) {
-        const delta = scrollBoost * 0.18;
-        currentAngle += delta;
-        scrollBoost -= delta;
-      } else {
-        scrollBoost = 0;
-      }
-      applyTransform();
-    }
+          if (isKeyboardFocused && keyboardTargetAngle !== null) {
+            const diff = keyboardTargetAngle - currentAngle;
+            if (Math.abs(diff) > 0.05) {
+              currentAngle += diff * 0.16;
+            } else {
+              currentAngle = keyboardTargetAngle;
+            }
+            applyTransform();
+          } else if (!isCardHovered) {
+            currentAngle -= ORBIT_SPEED_DEG_PER_FRAME * dtFrames;
+            if (Math.abs(scrollBoost) > 0.01) {
+              const delta = scrollBoost * 0.18;
+              currentAngle += delta;
+              scrollBoost -= delta;
+            } else {
+              scrollBoost = 0;
+            }
+            applyTransform();
+          }
 
-    window.requestAnimationFrame(tick);
-  };
+          window.requestAnimationFrame(tick);
+        };
 
-  // Pause both orbit and scroll movement while hovering over a card; resume on leave
-  cards.forEach((card) => {
-    card.addEventListener('mouseenter', () => {
-      isCardHovered = true;
-      scrollBoost = 0;
-    });
-    card.addEventListener('mouseleave', () => {
-      isCardHovered = false;
-      lastTime = null;
-    });
-  });
+        // Pause both orbit and scroll movement while hovering over a card; resume on leave
+        cards.forEach((card) => {
+          card.addEventListener('mouseenter', () => {
+            isCardHovered = true;
+            scrollBoost = 0;
+          });
+          card.addEventListener('mouseleave', () => {
+            isCardHovered = false;
+            lastTime = null;
+          });
+        });
 
-  // Smooth wheel / trackpad scroll over the orbit card area (paused when hovering a card)
-  stage.addEventListener(
-    'wheel',
-    (e) => {
-      if (isCardHovered) return;
-      const primaryDelta =
-        Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (Math.abs(primaryDelta) < 0.5) return;
+        // Smooth wheel / trackpad scroll over the orbit card area (paused when hovering a card)
+        stage.addEventListener(
+          'wheel',
+          (e) => {
+            if (isCardHovered) return;
+            const primaryDelta =
+              Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+            if (Math.abs(primaryDelta) < 0.5) return;
 
-      e.preventDefault();
-      const clampedDelta = Math.max(-90, Math.min(90, primaryDelta));
-      scrollBoost -= clampedDelta * 0.24;
-    },
-    { passive: false }
-  );
+            e.preventDefault();
+            const clampedDelta = Math.max(-90, Math.min(90, primaryDelta));
+            scrollBoost -= clampedDelta * 0.24;
+          },
+          { passive: false }
+        );
 
-  // Horizontal touch swipe for touch devices
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let touchLastX = 0;
-  let isHorizontalSwipe = null;
+        // Horizontal touch swipe for touch devices
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchLastX = 0;
+        let isHorizontalSwipe = null;
 
-  stage.addEventListener(
-    'touchstart',
-    (e) => {
-      if (e.touches.length !== 1) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-      touchLastX = touchStartX;
-      isHorizontalSwipe = null;
-    },
-    { passive: true }
-  );
+        stage.addEventListener(
+          'touchstart',
+          (e) => {
+            if (e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            touchLastX = touchStartX;
+            isHorizontalSwipe = null;
+          },
+          { passive: true }
+        );
 
-  stage.addEventListener(
-    'touchmove',
-    (e) => {
-      if (isCardHovered || e.touches.length !== 1) return;
-      const x = e.touches[0].clientX;
-      const y = e.touches[0].clientY;
+        stage.addEventListener(
+          'touchmove',
+          (e) => {
+            if (isCardHovered || e.touches.length !== 1) return;
+            const x = e.touches[0].clientX;
+            const y = e.touches[0].clientY;
 
-      if (isHorizontalSwipe === null) {
-        isHorizontalSwipe =
-          Math.abs(x - touchStartX) > Math.abs(y - touchStartY);
-      }
-      if (!isHorizontalSwipe) return;
+            if (isHorizontalSwipe === null) {
+              isHorizontalSwipe =
+                Math.abs(x - touchStartX) > Math.abs(y - touchStartY);
+            }
+            if (!isHorizontalSwipe) return;
 
-      e.preventDefault();
-      const dx = x - touchLastX;
-      touchLastX = x;
-      scrollBoost += dx * 0.32;
-    },
-    { passive: false }
-  );
+            e.preventDefault();
+            const dx = x - touchLastX;
+            touchLastX = x;
+            scrollBoost += dx * 0.32;
+          },
+          { passive: false }
+        );
 
-  // Previous / Next buttons step smoothly by one card
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      scrollBoost += stepDeg;
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      scrollBoost -= stepDeg;
-    });
-  }
-
-  // Bring keyboard-focused card smoothly to the front and pause while focused
-  stage.addEventListener('focusin', (e) => {
-    const card = e.target.closest('.orbit-card');
-    if (!card) return;
-    isKeyboardFocused = true;
-    const index = Number(card.style.getPropertyValue('--card-index') || 0);
-    const desiredMod = -index * stepDeg;
-    const currentMod = currentAngle % 360;
-    let delta = desiredMod - currentMod;
-    delta = ((((delta % 360) + 540) % 360) - 180);
-    keyboardTargetAngle = currentAngle + delta;
-  });
-
-  stage.addEventListener('focusout', (e) => {
-    if (e.relatedTarget && stage.contains(e.relatedTarget)) return;
-    isKeyboardFocused = false;
-    keyboardTargetAngle = null;
-    lastTime = null;
-  });
-
-  applyTransform();
-  window.requestAnimationFrame(tick);
-}
-
-/**
- * Copy to Clipboard Functionality
- */
-function initCopyButtons() {
-  const copyButtons = document.querySelectorAll('.copy-btn');
-
-  copyButtons.forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const textToCopy = btn.getAttribute('data-copy');
-      const textSpan = btn.querySelector('.copy-text') || btn;
-      const originalText = textSpan.textContent;
-
-      if (!textToCopy) return;
-
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(textToCopy);
-        } else {
-          const textarea = document.createElement('textarea');
-          textarea.value = textToCopy;
-          textarea.style.position = 'fixed';
-          textarea.style.opacity = '0';
-          document.body.appendChild(textarea);
-          textarea.select();
-          document.execCommand('copy');
-          document.body.removeChild(textarea);
+        // Previous / Next buttons step smoothly by one card
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            scrollBoost += stepDeg;
+          });
         }
 
-        textSpan.textContent = 'Copied!';
-        btn.classList.add('btn-primary');
-        btn.classList.remove('btn-secondary');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            scrollBoost -= stepDeg;
+          });
+        }
 
-        setTimeout(() => {
-          textSpan.textContent = originalText;
-          btn.classList.remove('btn-primary');
-          btn.classList.add('btn-secondary');
-        }, 2000);
-      } catch (err) {
-        console.error('Failed to copy text: ', err);
-        textSpan.textContent = 'Error';
-        setTimeout(() => {
-          textSpan.textContent = originalText;
-        }, 2000);
+        // Bring keyboard-focused card smoothly to the front and pause while focused
+        stage.addEventListener('focusin', (e) => {
+          const card = e.target.closest('.orbit-card');
+          if (!card) return;
+          isKeyboardFocused = true;
+          const index = Number(card.style.getPropertyValue('--card-index') || 0);
+          const desiredMod = -index * stepDeg;
+          const currentMod = currentAngle % 360;
+          let delta = desiredMod - currentMod;
+          delta = ((((delta % 360) + 540) % 360) - 180);
+          keyboardTargetAngle = currentAngle + delta;
+        });
+
+        stage.addEventListener('focusout', (e) => {
+          if (e.relatedTarget && stage.contains(e.relatedTarget)) return;
+          isKeyboardFocused = false;
+          keyboardTargetAngle = null;
+          lastTime = null;
+        });
+
+        applyTransform();
+        window.requestAnimationFrame(tick);
       }
-    });
-  });
-}
+
+      /**
+       * Copy to Clipboard Functionality
+       */
+      function initCopyButtons() {
+        const copyButtons = document.querySelectorAll('.copy-btn');
+
+        copyButtons.forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const textToCopy = btn.getAttribute('data-copy');
+            const textSpan = btn.querySelector('.copy-text') || btn;
+            const originalText = textSpan.textContent;
+
+            if (!textToCopy) return;
+
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(textToCopy);
+              } else {
+                const textarea = document.createElement('textarea');
+                textarea.value = textToCopy;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+              }
+
+              textSpan.textContent = 'Copied!';
+              btn.classList.add('btn-primary');
+              btn.classList.remove('btn-secondary');
+
+              setTimeout(() => {
+                textSpan.textContent = originalText;
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-secondary');
+              }, 2000);
+            } catch (err) {
+              console.error('Failed to copy text: ', err);
+              textSpan.textContent = 'Error';
+              setTimeout(() => {
+                textSpan.textContent = originalText;
+              }, 2000);
+            }
+          });
+        });
+      }

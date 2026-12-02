@@ -46,7 +46,9 @@
 }
 
 /* --- Reset & Base --- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -124,7 +126,7 @@ body {
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-hairline);
   transition: border-color var(--dur-fast) var(--ease-editorial),
-              background-color var(--dur-fast) var(--ease-editorial);
+    background-color var(--dur-fast) var(--ease-editorial);
 }
 
 .site-header.scrolled {
@@ -244,17 +246,32 @@ body {
   transition: transform var(--dur-fast) var(--ease-editorial), opacity var(--dur-fast) var(--ease-editorial);
 }
 
-.hamburger-inner { top: 50%; transform: translateY(-50%); }
-.hamburger-inner::before { content: ''; top: -5px; left: 0; }
-.hamburger-inner::after { content: ''; bottom: -5px; left: 0; }
+.hamburger-inner {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hamburger-inner::before {
+  content: '';
+  top: -5px;
+  left: 0;
+}
+
+.hamburger-inner::after {
+  content: '';
+  bottom: -5px;
+  left: 0;
+}
 
 .mobile-toggle[aria-expanded="true"] .hamburger-inner {
   background-color: transparent;
 }
+
 .mobile-toggle[aria-expanded="true"] .hamburger-inner::before {
   top: 0;
   transform: rotate(45deg);
 }
+
 .mobile-toggle[aria-expanded="true"] .hamburger-inner::after {
   bottom: 0;
   transform: rotate(-45deg);
@@ -310,9 +327,9 @@ body {
   cursor: pointer;
   border: 1px solid transparent;
   transition: background-color var(--dur-fast) var(--ease-editorial),
-              color var(--dur-fast) var(--ease-editorial),
-              border-color var(--dur-fast) var(--ease-editorial),
-              transform var(--dur-fast) var(--ease-editorial);
+    color var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial),
+    transform var(--dur-fast) var(--ease-editorial);
 }
 
 .btn-compact {
@@ -386,8 +403,8 @@ body {
   border-radius: var(--radius-md);
   padding: clamp(1.5rem, 3vw, 2.25rem);
   transition: border-color var(--dur-med) var(--ease-editorial),
-              transform var(--dur-med) var(--ease-editorial),
-              box-shadow var(--dur-med) var(--ease-editorial);
+    transform var(--dur-med) var(--ease-editorial),
+    box-shadow var(--dur-med) var(--ease-editorial);
 }
 
 .editorial-card:hover {
@@ -623,8 +640,13 @@ body {
 }
 
 @keyframes meterFill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* --- Section Layout & Headers --- */
@@ -928,8 +950,8 @@ body {
   color: var(--ink-primary);
   cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease-editorial),
-              border-color var(--dur-fast) var(--ease-editorial),
-              color var(--dur-fast) var(--ease-editorial);
+    border-color var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial);
 }
 
 .orbit-nav-btn:hover {
@@ -993,8 +1015,8 @@ body {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transition: transform 380ms var(--ease-editorial),
-              border-color var(--dur-fast) var(--ease-editorial),
-              box-shadow 380ms var(--ease-editorial);
+    border-color var(--dur-fast) var(--ease-editorial),
+    box-shadow 380ms var(--ease-editorial);
 }
 
 .orbit-card:hover {
@@ -1438,8 +1460,8 @@ body {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   transition: color var(--dur-fast) var(--ease-editorial),
-              border-color var(--dur-fast) var(--ease-editorial),
-              transform var(--dur-fast) var(--ease-editorial);
+    border-color var(--dur-fast) var(--ease-editorial),
+    transform var(--dur-fast) var(--ease-editorial);
 }
 
 .back-to-top:hover {
@@ -1467,7 +1489,7 @@ body {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity var(--dur-slow) var(--ease-editorial),
-              transform var(--dur-slow) var(--ease-editorial);
+    transform var(--dur-slow) var(--ease-editorial);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -1481,6 +1503,7 @@ body {
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .orbit-stage {
     --orbit-radius: 530px;
     --orbit-card-w: 310px;
@@ -1494,27 +1517,32 @@ body {
   .primary-nav {
     display: none;
   }
+
   .mobile-toggle {
     display: block;
   }
+
   .hero-grid,
   .about-grid,
   .edu-awards-grid,
   .creative-grid {
     grid-template-columns: 1fr;
   }
+
   .contact-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 720px) {
+
   .skills-grid,
   .projects-grid,
   .about-highlights-grid,
   .interests-matrix {
     grid-template-columns: 1fr;
   }
+
   .orbit-stage {
     --orbit-radius: 455px;
     --orbit-card-w: 276px;
@@ -1522,6 +1550,7 @@ body {
     --orbit-height: 580px;
     perspective: 1250px;
   }
+
   .orbit-scroll-hint {
     display: none;
   }
@@ -1532,20 +1561,24 @@ body {
   html {
     scroll-behavior: auto;
   }
+
   .hero-animate,
   .meter-fill {
     opacity: 1;
     transform: none;
     animation: none;
   }
+
   .js-reveal [data-reveal] {
     opacity: 1;
     transform: none;
     transition: none;
   }
+
   .orbit-controls {
     display: none;
   }
+
   .orbit-stage {
     height: auto;
     perspective: none;
@@ -1553,10 +1586,12 @@ body {
     -webkit-mask-image: none;
     mask-image: none;
   }
+
   .orbit-offset {
     transform: none !important;
     transition: none;
   }
+
   .orbit-ring {
     animation: none;
     transform: none !important;
@@ -1565,6 +1600,7 @@ body {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
   }
+
   .orbit-card {
     position: static;
     width: 100%;
@@ -1575,6 +1611,7 @@ body {
     -webkit-backface-visibility: visible;
     transition: none;
   }
+
   .editorial-card,
   .btn,
   .nav-link::after,
@@ -1582,6 +1619,7 @@ body {
   .back-to-top {
     transition: none;
   }
+
   .editorial-card:hover,
   .btn:hover,
   .back-to-top:hover {
