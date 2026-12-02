@@ -944,15 +944,15 @@ body {
 }
 
 .orbit-stage {
-  --orbit-radius: 610px;
-  --orbit-card-w: 340px;
-  --orbit-card-h: 465px;
-  --orbit-height: 555px;
+  --orbit-radius: 640px;
+  --orbit-card-w: 356px;
+  --orbit-card-h: 480px;
+  --orbit-height: 575px;
 
   position: relative;
   width: 100%;
   height: var(--orbit-height);
-  perspective: 1850px;
+  perspective: 1900px;
   perspective-origin: 50% 50%;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
@@ -1001,7 +1001,7 @@ body {
   z-index: 20;
   border-color: var(--border-strong);
   box-shadow: 0 22px 48px rgba(22, 22, 20, 0.13);
-  transform: translate(-50%, -50%) rotateY(calc(var(--card-index) * 36deg)) translateZ(calc(var(--orbit-radius) + 26px)) scale(1.055);
+  transform: translate(-50%, -50%) rotateY(calc(var(--card-index) * 36deg)) translateZ(calc(var(--orbit-radius) + 28px)) scale(1.06);
 }
 
 .orbit-card:focus-within {
@@ -1482,11 +1482,11 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
   .orbit-stage {
-    --orbit-radius: 510px;
-    --orbit-card-w: 300px;
-    --orbit-card-h: 475px;
-    --orbit-height: 560px;
-    perspective: 1500px;
+    --orbit-radius: 530px;
+    --orbit-card-w: 310px;
+    --orbit-card-h: 485px;
+    --orbit-height: 575px;
+    perspective: 1550px;
   }
 }
 
@@ -1516,11 +1516,11 @@ body {
     grid-template-columns: 1fr;
   }
   .orbit-stage {
-    --orbit-radius: 440px;
-    --orbit-card-w: 268px;
-    --orbit-card-h: 485px;
-    --orbit-height: 565px;
-    perspective: 1200px;
+    --orbit-radius: 455px;
+    --orbit-card-w: 276px;
+    --orbit-card-h: 495px;
+    --orbit-height: 580px;
+    perspective: 1250px;
   }
   .orbit-scroll-hint {
     display: none;

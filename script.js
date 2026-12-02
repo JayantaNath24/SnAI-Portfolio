@@ -151,9 +151,10 @@ function initScrollReveals() {
 }
 
 /**
- * Scroll-Driven 3D Circular Orbit & Keyboard Accessibility
- * Updates PR total from actual DOM cards, responds smoothly to scroll/swipe
- * over the card stage, and aligns any keyboard-focused card to the front.
+ * Continuous 360° 3D Circular Orbit with Hover Pause & Scroll Control
+ * - Continuous 360° rotation at +0.1 deg/frame faster than the 56s baseline
+ * - Pauses orbit and scroll movement while hovering over any card, resumes on leave
+ * - Supports smooth scroll/swipe, prev/next buttons, and keyboard focus alignment
  */
 function initInteractiveOrbit() {
   const stage = document.querySelector('.orbit-stage');
@@ -175,67 +176,83 @@ function initInteractiveOrbit() {
   if (prefersReducedMotion) return;
 
   const stepDeg = 360 / total;
-  const maxAngle = 0;
-  const minAngle = -((total - 1) * stepDeg);
+  // Baseline continuous orbit speed was 56s per 360° = 360 / (56 * 60) ≈ 0.1071 deg/frame at 60fps.
+  // Increased by +0.1 deg/frame => 0.2071 deg/frame.
+  const BASE_SPEED_DEG_PER_FRAME = 360 / (56 * 60);
+  const ORBIT_SPEED_DEG_PER_FRAME = BASE_SPEED_DEG_PER_FRAME + 0.1;
 
   let currentAngle = 0;
-  let targetAngle = 0;
-  let rafId = null;
-
-  const clampAngle = (deg) => Math.max(minAngle, Math.min(maxAngle, deg));
+  let scrollBoost = 0;
+  let isCardHovered = false;
+  let isKeyboardFocused = false;
+  let keyboardTargetAngle = null;
+  let lastTime = null;
 
   const updateIndicator = (angle) => {
-    const activeIndex = Math.min(
-      total - 1,
-      Math.max(0, Math.round(-angle / stepDeg))
-    );
+    const wrappedIndex =
+      ((Math.round(-angle / stepDeg) % total) + total) % total;
     if (currentEl) {
-      currentEl.textContent = pad2(activeIndex + 1);
+      currentEl.textContent = pad2(wrappedIndex + 1);
     }
-    if (prevBtn) prevBtn.disabled = activeIndex === 0;
-    if (nextBtn) nextBtn.disabled = activeIndex === total - 1;
   };
 
-  const render = () => {
-    const diff = targetAngle - currentAngle;
-    if (Math.abs(diff) < 0.05) {
-      currentAngle = targetAngle;
-      rafId = null;
-    } else {
-      currentAngle += diff * 0.14;
-      rafId = window.requestAnimationFrame(render);
-    }
-
+  const applyTransform = () => {
     ring.style.transform = `translateZ(calc(-1 * var(--orbit-radius))) rotateY(${currentAngle}deg)`;
     updateIndicator(currentAngle);
   };
 
-  const animateTo = (nextAngle) => {
-    targetAngle = clampAngle(nextAngle);
-    if (!rafId) {
-      rafId = window.requestAnimationFrame(render);
+  const tick = (now) => {
+    if (lastTime === null) lastTime = now;
+    const dtFrames = Math.min(3, (now - lastTime) / (1000 / 60));
+    lastTime = now;
+
+    if (isKeyboardFocused && keyboardTargetAngle !== null) {
+      const diff = keyboardTargetAngle - currentAngle;
+      if (Math.abs(diff) > 0.05) {
+        currentAngle += diff * 0.16;
+      } else {
+        currentAngle = keyboardTargetAngle;
+      }
+      applyTransform();
+    } else if (!isCardHovered) {
+      currentAngle -= ORBIT_SPEED_DEG_PER_FRAME * dtFrames;
+      if (Math.abs(scrollBoost) > 0.01) {
+        const delta = scrollBoost * 0.18;
+        currentAngle += delta;
+        scrollBoost -= delta;
+      } else {
+        scrollBoost = 0;
+      }
+      applyTransform();
     }
+
+    window.requestAnimationFrame(tick);
   };
 
-  // Smooth wheel / trackpad scroll over the orbit card area
+  // Pause both orbit and scroll movement while hovering over a card; resume on leave
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      isCardHovered = true;
+      scrollBoost = 0;
+    });
+    card.addEventListener('mouseleave', () => {
+      isCardHovered = false;
+      lastTime = null;
+    });
+  });
+
+  // Smooth wheel / trackpad scroll over the orbit card area (paused when hovering a card)
   stage.addEventListener(
     'wheel',
     (e) => {
+      if (isCardHovered) return;
       const primaryDelta =
         Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (Math.abs(primaryDelta) < 0.5) return;
 
-      const atStart = targetAngle >= maxAngle - 0.1 && primaryDelta < 0;
-      const atEnd = targetAngle <= minAngle + 0.1 && primaryDelta > 0;
-
-      // Release scroll back to the page once user reaches first or last card
-      if (Math.abs(e.deltaY) >= Math.abs(e.deltaX) && (atStart || atEnd)) {
-        return;
-      }
-
       e.preventDefault();
       const clampedDelta = Math.max(-90, Math.min(90, primaryDelta));
-      animateTo(targetAngle - clampedDelta * 0.24);
+      scrollBoost -= clampedDelta * 0.24;
     },
     { passive: false }
   );
@@ -261,7 +278,7 @@ function initInteractiveOrbit() {
   stage.addEventListener(
     'touchmove',
     (e) => {
-      if (e.touches.length !== 1) return;
+      if (isCardHovered || e.touches.length !== 1) return;
       const x = e.touches[0].clientX;
       const y = e.touches[0].clientY;
 
@@ -274,35 +291,46 @@ function initInteractiveOrbit() {
       e.preventDefault();
       const dx = x - touchLastX;
       touchLastX = x;
-      animateTo(targetAngle + dx * 0.32);
+      scrollBoost += dx * 0.32;
     },
     { passive: false }
   );
 
-  // Previous / Next buttons
+  // Previous / Next buttons step smoothly by one card
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      const nearestIndex = Math.round(-targetAngle / stepDeg);
-      animateTo(-Math.max(0, nearestIndex - 1) * stepDeg);
+      scrollBoost += stepDeg;
     });
   }
 
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-      const nearestIndex = Math.round(-targetAngle / stepDeg);
-      animateTo(-Math.min(total - 1, nearestIndex + 1) * stepDeg);
+      scrollBoost -= stepDeg;
     });
   }
 
-  // Bring keyboard-focused card smoothly to the front
+  // Bring keyboard-focused card smoothly to the front and pause while focused
   stage.addEventListener('focusin', (e) => {
     const card = e.target.closest('.orbit-card');
     if (!card) return;
+    isKeyboardFocused = true;
     const index = Number(card.style.getPropertyValue('--card-index') || 0);
-    animateTo(-index * stepDeg);
+    const desiredMod = -index * stepDeg;
+    const currentMod = currentAngle % 360;
+    let delta = desiredMod - currentMod;
+    delta = ((((delta % 360) + 540) % 360) - 180);
+    keyboardTargetAngle = currentAngle + delta;
   });
 
-  updateIndicator(0);
+  stage.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && stage.contains(e.relatedTarget)) return;
+    isKeyboardFocused = false;
+    keyboardTargetAngle = null;
+    lastTime = null;
+  });
+
+  applyTransform();
+  window.requestAnimationFrame(tick);
 }
 
 /**
