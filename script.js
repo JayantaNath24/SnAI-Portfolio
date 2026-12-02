@@ -120,18 +120,37 @@ function initHeroHighlightOrbit() {
       boxes.forEach((box) => {
         box.style.removeProperty('--orbit-x');
         box.style.removeProperty('--orbit-y');
+        box.style.removeProperty('--orbit-ry');
+        box.style.removeProperty('--orbit-scale');
+        box.style.removeProperty('opacity');
+        box.style.removeProperty('z-index');
       });
       return;
     }
 
-    const radius = Math.min(265, Math.max(215, stage.clientWidth * 0.27));
+    const rx = Math.min(310, Math.max(215, stage.clientWidth * 0.3));
+    const rz = 210;
+    const tiltSin = Math.sin((12 * Math.PI) / 180);
+
     boxes.forEach((box, idx) => {
       const deg = orbitAngle + idx * stepDeg;
       const rad = (deg * Math.PI) / 180;
-      const x = Math.cos(rad) * radius;
-      const y = Math.sin(rad) * radius;
+      const x = Math.sin(rad) * rx;
+      const z = Math.cos(rad) * rz;
+      const y = z * tiltSin;
+      const depthNorm = (z + rz) / (2 * rz);
+      const scale = 0.8 + 0.24 * depthNorm;
+      const ry = Math.sin(rad) * -22;
+      const opacity = 0.48 + 0.52 * depthNorm;
+      const zIndex =
+        z >= 0 ? Math.round(12 + depthNorm * 8) : Math.round(2 + depthNorm * 6);
+
       box.style.setProperty('--orbit-x', `${x.toFixed(2)}px`);
       box.style.setProperty('--orbit-y', `${y.toFixed(2)}px`);
+      box.style.setProperty('--orbit-ry', `${ry.toFixed(2)}deg`);
+      box.style.setProperty('--orbit-scale', scale.toFixed(3));
+      box.style.opacity = opacity.toFixed(2);
+      box.style.zIndex = String(zIndex);
     });
   };
 
