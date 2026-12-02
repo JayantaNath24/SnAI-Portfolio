@@ -85,12 +85,13 @@
   <!-- Main Content Landmark -->
   <main id="main-content">
 
-    <!-- Hero Section -->
+    <!-- Hero / Landing Page Section -->
     <section id="hero" class="hero-section" aria-label="Introduction and Overview">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="hero-eyebrow hero-animate" style="--stagger: 0;">B.Tech CSE (AI &amp; ML) &middot; Newton School of
-            Technology, Pune</p>
+      <div class="container hero-editorial">
+        <div class="hero-header-block">
+          <p class="hero-eyebrow hero-animate" style="--stagger: 0;">
+            B.Tech CSE (AI &amp; ML) &middot; Newton School of Technology, Pune
+          </p>
 
           <h1 class="hero-title hero-animate" style="--stagger: 1;">
             Jayanta <em>Nath</em>
@@ -98,12 +99,12 @@
 
           <p class="hero-lead hero-animate" style="--stagger: 2;">
             First-year B.Tech student in <strong>Computer Science and Engineering (Artificial Intelligence and Machine
-              Learning)</strong> at Newton School of Technology, Pune, with personal interests in engineering,
-            motorsport, and automotive technology.
+              Learning)</strong> at Newton School of Technology, Pune &mdash; exploring software engineering, AI/ML,
+            and automotive technology.
           </p>
 
           <div class="hero-cta-group hero-animate" style="--stagger: 3;">
-            <a href="#projects" class="btn btn-primary">
+            <a href="#projects" class="btn btn-primary btn-pill">
               <span>View Technical Projects</span>
               <svg class="icon arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -111,64 +112,103 @@
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"
-              aria-label="Visit Jayanta's GitHub profile">
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-              </svg>
-              <span>GitHub</span>
+            <a href="#contact" class="btn btn-secondary btn-pill">
+              <span>Get in Touch</span>
             </a>
           </div>
         </div>
 
-        <!-- Editorial Specification Dossier -->
-        <aside class="hero-dossier hero-animate" style="--stagger: 2;"
-          aria-label="Academic and Technical Profile Summary">
-          <div class="dossier-header">
-            <span class="dossier-kicker">PROFILE SPECIFICATION</span>
-            <span class="dossier-status"><span class="status-dot" aria-hidden="true"></span> SEM 01 COMPLETED</span>
+        <!-- Portrait & Scroll-Revealed Interactive Orbit Stage -->
+        <div class="hero-portrait-stage hero-animate" id="hero-portrait-stage" style="--stagger: 4;">
+          <!-- Subtle curved connector arcs inspired by editorial framing -->
+          <svg class="hero-connector-arcs" viewBox="0 0 920 460" fill="none" aria-hidden="true">
+            <path d="M90 120 C 170 280, 320 330, 460 330 C 600 330, 750 280, 830 120" stroke="currentColor"
+              stroke-width="1" />
+            <ellipse cx="460" cy="245" rx="285" ry="155" stroke="currentColor" stroke-width="1"
+              stroke-dasharray="4 6" />
+          </svg>
+
+          <!-- Centered Framed Portrait -->
+          <figure class="hero-portrait-frame">
+            <img src="assets/jayanta-portrait.jpg"
+              alt="Portrait of Jayanta Nath, first-year B.Tech CSE (AI and ML) student" class="hero-portrait-img"
+              width="768" height="1024">
+            <figcaption class="sr-only">Jayanta Nath</figcaption>
+          </figure>
+
+          <!-- Initial Scroll Prompt (fades out after first scroll) -->
+          <button type="button" class="hero-scroll-cue" id="hero-scroll-cue"
+            aria-label="Reveal portfolio highlight cards">
+            <span class="cue-dot" aria-hidden="true"></span>
+            <span>Scroll or click to explore highlights</span>
+          </button>
+
+          <!-- Orbiting / Floating Interactive Highlight Boxes (appear after first scroll) -->
+          <div class="hero-orbit-boxes" id="hero-orbit-boxes" aria-label="Portfolio Highlights">
+            <button type="button" class="hero-orbit-box box-tl" data-box-id="academics" style="--box-delay: 0ms;">
+              <span class="box-kicker">01 / ACADEMICS</span>
+              <span class="box-title">AI &amp; ML Studies</span>
+              <span class="box-sub">B.Tech CSE &middot; NST Pune</span>
+            </button>
+
+            <button type="button" class="hero-orbit-box box-bl" data-box-id="opensource" style="--box-delay: 90ms;">
+              <span class="box-kicker">02 / COURSEWORK</span>
+              <span class="box-title">S&amp;AI Open-Source</span>
+              <span class="box-sub">10 Pull Requests &middot; R10-T051&ndash;T060</span>
+            </button>
+
+            <button type="button" class="hero-orbit-box box-tr" data-box-id="projects" style="--box-delay: 140ms;">
+              <span class="box-kicker">03 / BUILDS</span>
+              <span class="box-title">Technical Projects</span>
+              <span class="box-sub">Tokenizer &middot; Ignite AI &middot; Python</span>
+            </button>
+
+            <button type="button" class="hero-orbit-box box-mr" data-box-id="automotive" style="--box-delay: 200ms;">
+              <span class="box-kicker">04 / INTERESTS</span>
+              <span class="box-title">Automotive &amp; Motorsport</span>
+              <span class="box-sub">Vehicle Tech &amp; Mechanics</span>
+            </button>
+
+            <button type="button" class="hero-orbit-box box-br" data-box-id="creative" style="--box-delay: 260ms;">
+              <span class="box-kicker">05 / BEYOND CODE</span>
+              <span class="box-title">Creative &amp; MUN Honors</span>
+              <span class="box-sub">Reels &middot; Art &middot; Diplomacy</span>
+            </button>
           </div>
-          <dl class="dossier-list">
-            <div class="dossier-row">
-              <dt>Candidate</dt>
-              <dd>Jayanta Nath</dd>
-            </div>
-            <div class="dossier-row">
-              <dt>Program</dt>
-              <dd>B.Tech CSE (AI &amp; ML)</dd>
-            </div>
-            <div class="dossier-row">
-              <dt>Institution</dt>
-              <dd>Newton School of Technology, Pune</dd>
-            </div>
-            <div class="dossier-row">
-              <dt>Primary Stack</dt>
-              <dd class="mono-val">Python 3.x, Git, macOS CLI</dd>
-            </div>
-            <div class="dossier-row">
-              <dt>Technical Focus</dt>
-              <dd class="accent-val">Automotive Software &amp; Dynamics</dd>
-            </div>
-            <div class="dossier-row">
-              <dt>Repositories</dt>
-              <dd class="mono-val"><a href="https://github.com/JayantaNath24" target="_blank" rel="noopener noreferrer"
-                  class="link-inline">github.com/JayantaNath24</a></dd>
-            </div>
-          </dl>
-          <div class="dossier-footer">
-            <div class="meter-row">
-              <span class="meter-label">COURSE PROGRESSION (SEM 01)</span>
-              <span class="meter-value">100%</span>
-            </div>
-            <div class="meter-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"
-              aria-label="Semester 01 completion">
-              <div class="meter-fill"></div>
-            </div>
-          </div>
-        </aside>
+        </div>
       </div>
     </section>
+
+    <!-- Pop-up Modal Window for Hero Highlight Boxes -->
+    <div id="hero-box-modal" class="hero-modal" role="dialog" aria-modal="true" aria-labelledby="hero-modal-title" hidden>
+      <div class="hero-modal-backdrop" id="hero-modal-backdrop"></div>
+      <div class="hero-modal-panel" role="document">
+        <div class="hero-modal-header">
+          <span class="kicker-label accent-kicker" id="hero-modal-kicker">01 / ACADEMICS</span>
+          <button type="button" class="hero-modal-close" id="hero-modal-close" aria-label="Close highlight details">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <h2 class="hero-modal-title" id="hero-modal-title">AI &amp; ML Studies</h2>
+        <p class="hero-modal-desc" id="hero-modal-desc"></p>
+        <ul class="clean-bullet-list hero-modal-list" id="hero-modal-list"></ul>
+        <div class="hero-modal-actions">
+          <a href="#about" class="btn btn-primary btn-pill" id="hero-modal-link">
+            <span id="hero-modal-link-text">Explore Section</span>
+            <svg class="icon arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <button type="button" class="btn btn-secondary btn-pill" id="hero-modal-dismiss">Close</button>
+        </div>
+      </div>
+    </div>
 
     <!-- Section 1: About Me -->
     <section id="about" class="section-container bg-surface-alt" aria-labelledby="about-heading">

@@ -15,9 +15,174 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollSpy();
   initScrollProgressAndHeader();
   initScrollReveals();
+  initHeroHighlightOrbit();
   initInteractiveOrbit();
   initCopyButtons();
 });
+
+/**
+ * Hero Portrait Orbit Boxes & Pop-Up Modal
+ * - Reveals orbiting highlight boxes after the first scroll (or immediately for reduced motion)
+ * - Opens an accessible pop-up window when any box is clicked
+ */
+function initHeroHighlightOrbit() {
+  const stage = document.getElementById('hero-portrait-stage');
+  const scrollCue = document.getElementById('hero-scroll-cue');
+  const modal = document.getElementById('hero-box-modal');
+  const modalBackdrop = document.getElementById('hero-modal-backdrop');
+  const modalClose = document.getElementById('hero-modal-close');
+  const modalDismiss = document.getElementById('hero-modal-dismiss');
+  const modalKicker = document.getElementById('hero-modal-kicker');
+  const modalTitle = document.getElementById('hero-modal-title');
+  const modalDesc = document.getElementById('hero-modal-desc');
+  const modalList = document.getElementById('hero-modal-list');
+  const modalLink = document.getElementById('hero-modal-link');
+  const modalLinkText = document.getElementById('hero-modal-link-text');
+
+  if (!stage) return;
+
+  const revealOrbit = () => {
+    stage.classList.add('is-orbit-revealed');
+  };
+
+  if (prefersReducedMotion || window.scrollY > 18) {
+    revealOrbit();
+  } else {
+    const onFirstScroll = () => {
+      if (window.scrollY > 18) {
+        revealOrbit();
+        window.removeEventListener('scroll', onFirstScroll);
+      }
+    };
+    window.addEventListener('scroll', onFirstScroll, { passive: true });
+  }
+
+  if (scrollCue) {
+    scrollCue.addEventListener('click', revealOrbit);
+  }
+
+  const boxData = {
+    academics: {
+      kicker: '01 / ACADEMICS',
+      title: 'AI & ML Studies at NST Pune',
+      desc: 'First-year B.Tech undergraduate in Computer Science and Engineering (Artificial Intelligence and Machine Learning) at Newton School of Technology, Pune (Expected Graduation: 2030).',
+      bullets: [
+        'Python 3 programming: functions, loops, recursion, and modular code.',
+        'Core data structures, indexing, and complexity basics.',
+        'Git branching, GitHub pull requests, and macOS Zsh command-line workflows.'
+      ],
+      href: '#education-awards',
+      linkText: 'View Education & Honors'
+    },
+    opensource: {
+      kicker: '02 / COURSEWORK',
+      title: 'S&AI Open-Source Contributions',
+      desc: 'Authored 10 Python validation and linting utilities for the S&AI curriculum, submitted via pull requests #71–#80 to S-AI-Projects/free-programming-books from JayantaNath24/free-programming-books.',
+      bullets: [
+        'Task IDs R10-T051 through R10-T060 with offline test fixtures.',
+        'AST/regex link checking, redirect invariant validation, and duplicate detection.',
+        'UTF-8 catalog validation, HTTP failure classification, and SHA-256 invariance checks.'
+      ],
+      href: '#sai-contributions',
+      linkText: 'Explore S&AI Contributions'
+    },
+    projects: {
+      kicker: '03 / BUILDS',
+      title: 'Technical Projects',
+      desc: 'Hands-on web and algorithmic builds focused on language model tokenization, fast inference interfaces, and foundational Python problem solving.',
+      bullets: [
+        'Tokenizer: interactive subword tokenization visualizer built with Python, JS, HTML/CSS.',
+        'AI Playground (Ignite): multi-model Groq LPU inference UI with streaming responses.',
+        'Algorithmic Python Program Suite: iterative, recursive, and collection-handling programs.'
+      ],
+      href: '#projects',
+      linkText: 'View Technical Projects'
+    },
+    automotive: {
+      kicker: '04 / INTERESTS',
+      title: 'Automotive & Motorsport',
+      desc: 'Personal interest in performance cars, motorcycles, driving dynamics, motorsport, and machine mechanics — inspiring a career focus at the intersection of software and vehicle technology.',
+      bullets: [
+        'Motivated by how telemetry, software, and AI support diagnostics and vehicle dynamics.',
+        'Exploring embedded control concepts and automotive software engineering pathways.',
+        'Grounded in strong computer science and algorithmic fundamentals first.'
+      ],
+      href: '#about',
+      linkText: 'Read About Me'
+    },
+    creative: {
+      kicker: '05 / BEYOND CODE',
+      title: 'Creative Work & MUN Honors',
+      desc: 'Storytelling through video production alongside verified achievements in fine arts and Model United Nations diplomacy.',
+      bullets: [
+        'Filmed and edited reels across cinematic, documentary, education, and gaming genres (@jayanta_creates).',
+        'First Prize — Digi Dhan Mela District-Level Art Competition, Shillong (2017).',
+        'Special Mentions — NIT Meghalaya MUN (2024, G20) & Meghalaya MUN (2025, Caricature Journalism).'
+      ],
+      href: '#creative',
+      linkText: 'View Creative & Interests'
+    }
+  };
+
+  if (!modal) return;
+
+  let lastTrigger = null;
+
+  const closeModal = () => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+    lastTrigger = null;
+  };
+
+  const openModal = (boxId, triggerEl) => {
+    const info = boxData[boxId];
+    if (!info) return;
+
+    lastTrigger = triggerEl;
+    modalKicker.textContent = info.kicker;
+    modalTitle.textContent = info.title;
+    modalDesc.textContent = info.desc;
+    modalList.innerHTML = '';
+    info.bullets.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      modalList.appendChild(li);
+    });
+    modalLink.setAttribute('href', info.href);
+    modalLinkText.textContent = info.linkText;
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (modalClose) modalClose.focus();
+  };
+
+  document.querySelectorAll('.hero-orbit-box').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      revealOrbit();
+      openModal(btn.getAttribute('data-box-id'), btn);
+    });
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modalDismiss) modalDismiss.addEventListener('click', closeModal);
+  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+  if (modalLink) {
+    modalLink.addEventListener('click', () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      lastTrigger = null;
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) {
+      closeModal();
+    }
+  });
+}
 
 /**
  * Mobile Navigation Drawer Toggle
