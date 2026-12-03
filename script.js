@@ -124,13 +124,14 @@ function initHeroHighlightOrbit() {
         box.style.removeProperty('--orbit-scale');
         box.style.removeProperty('opacity');
         box.style.removeProperty('z-index');
+        box.classList.remove('is-front', 'is-back');
       });
       return;
     }
 
-    const rx = Math.min(310, Math.max(215, stage.clientWidth * 0.3));
-    const rz = 210;
-    const tiltSin = Math.sin((12 * Math.PI) / 180);
+    const rx = Math.min(350, Math.max(240, stage.clientWidth * 0.34));
+    const rz = 215;
+    const tiltSin = Math.sin((9 * Math.PI) / 180);
 
     boxes.forEach((box, idx) => {
       const deg = orbitAngle + idx * stepDeg;
@@ -139,12 +140,14 @@ function initHeroHighlightOrbit() {
       const z = Math.cos(rad) * rz;
       const y = z * tiltSin;
       const depthNorm = (z + rz) / (2 * rz);
-      const scale = 0.8 + 0.24 * depthNorm;
-      const ry = Math.sin(rad) * -22;
-      const opacity = 0.48 + 0.52 * depthNorm;
-      const zIndex =
-        z >= 0 ? Math.round(12 + depthNorm * 8) : Math.round(2 + depthNorm * 6);
+      const scale = 0.78 + 0.24 * depthNorm;
+      const ry = Math.sin(rad) * -20;
+      const isFront = z >= -20;
+      const opacity = isFront ? 0.84 + 0.16 * depthNorm : 0.38 + 0.24 * depthNorm;
+      const zIndex = isFront ? Math.round(12 + depthNorm * 8) : Math.round(2 + depthNorm * 5);
 
+      box.classList.toggle('is-front', isFront);
+      box.classList.toggle('is-back', !isFront);
       box.style.setProperty('--orbit-x', `${x.toFixed(2)}px`);
       box.style.setProperty('--orbit-y', `${y.toFixed(2)}px`);
       box.style.setProperty('--orbit-ry', `${ry.toFixed(2)}deg`);
@@ -284,6 +287,13 @@ function initHeroHighlightOrbit() {
     });
     box.addEventListener('focusin', () => {
       isFocused = true;
+      if (isDesktopOrbit() && box.classList.contains('is-back')) {
+        const idx = boxes.indexOf(box);
+        if (idx >= 0) {
+          orbitAngle = -(idx * stepDeg);
+          layoutOrbit();
+        }
+      }
     });
     box.addEventListener('focusout', () => {
       isFocused = false;
